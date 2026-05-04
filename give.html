@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device, initial-scale=1.0">
+  <title>Give - Sound of the Trumpet Global Ministry</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      /* Add background image to body so it shows through transparent navigation */
+      background: url('background.png') no-repeat center center fixed;
+      background-size: 100% 150%; /* Width stays 100%, height increased to 150% */
+    }
+
+    body {
+      margin: 0;
+    }
+
+    header {
+      width: 100%;
+      background-color: #4B0082;
+      color: white;
+      padding: 20px 40px;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .text-container {
+      flex: 1;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .tagline {
+      font-size: 18px;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .location {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .location-icon {
+      margin-right: 8px;
+      font-size: 18px;
+      color: #FFD700;
+    }
+
+    .social-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .follow-us {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 20px;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #FFD700;
+    }
+
+    .gold-line {
+      height: 4px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+      margin-top: 20px;
+    }
+
+    /* Updated Navigation Styles */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      z-index: 2000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+      transition: all 0.3s ease;
+      box-shadow: none;
+    }
+
+    .top-nav.scrolled {
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      height: 60px;
+    }
+
+    .top-nav.scrolled .nav-logo img {
+      height: 50px;
+    }
+
+    .top-nav.scrolled a {
+      padding: 7px 16px;
+    }
+
+    .top-nav ul {
+      list-style-type: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+    }
+    
+    .nav-logo {
+      margin-left: 60px;
+    }
+    
+    .nav-logo a:hover {
+      background-color: transparent;
+    }
+    
+    .nav-logo img {
+      height: 80px;
+      width: auto;
+      vertical-align: middle;
+      transition: height 0.3s;
+    }
+
+    .top-nav li {
+      margin: 0 15px;
+    }
+
+    .top-nav a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+      transition: all 0.3s;
+    }
+
+    .top-nav a:hover {
+      color: #c5a8ff;
+    }
+    
+    /* Active page indicator */
+    .top-nav a.active {
+      color: #FFD700;
+    }
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  background: url('give.webp') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+  overflow: hidden;
+  padding-top: 80px; /* Added to account for fixed nav */
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Single overlay */
+  z-index: 1;
+}
+
+.hero-header {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  color: white;
+  text-align: center;
+  width: 90%;
+  max-width: 1000px;
+  padding: 20px;
+}
+
+.hero-header h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: bold;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+  margin-bottom: 20px;
+}
+
+.hero-header p {
+  font-size: 20px;
+  line-height: 1.6;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+    /* Content sections need background to be readable over the body background */
+    .content-section {
+      background-color: rgba(255, 255, 255, 0.95);
+      margin: 0;
+    }
+
+    .giving-section {
+      padding: 50px 20px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.95); /* Semi-transparent white background */
+      margin-top: 0; /* Remove any top margin */
+      position: relative;
+      z-index: 10; /* Ensure it sits above the background */
+    }
+
+    .giving-section h2 {
+      font-size: 32px;
+      color: #4B0082;
+      margin-bottom: 30px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .giving-section h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+
+    .giving-options {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 30px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .giving-option {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 350px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .giving-option:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .option-header {
+      background-color: #4B0082;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .option-header h3 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .option-header i {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #FFD700;
+    }
+
+    .option-content {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .mpesa-poster {
+      background: linear-gradient(45deg, #4B0082, #6a0dad);
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .mpesa-poster h4 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #FFD700;
+    }
+
+    .mpesa-poster p {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .mpesa-poster .till-number {
+      font-size: 28px;
+      font-weight: bold;
+      color: #FFD700;
+      margin: 15px 0;
+      letter-spacing: 2px;
+    }
+
+    .mpesa-logo {
+      margin-bottom: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #FFD700;
+    }
+
+    .option-content p {
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+     .scripture-quote {
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('background.png') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  margin: 30px 0;
+}
+
+
+    .scripture-quote blockquote {
+      font-size: 24px;
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .scripture-quote cite {
+      display: block;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #FFD700;
+    }
+
+    /* Footer Styles */
+    footer {
+      background-color: #d8d0e8;
+      color: #4B0082;
+      padding: 40px 20px 20px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 30px;
+    }
+    
+    .footer-column {
+      flex: 1;
+      min-width: 250px;
+    }
+    
+    .footer-column h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #4B0082;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+    
+    .footer-column p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+    
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-column ul li {
+      margin-bottom: 8px;
+    }
+    
+    .footer-column ul li a {
+      color: #4B0082;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-column ul li a:hover {
+      color: #6a0dad;
+    }
+    
+    .footer-column i {
+      margin-right: 8px;
+      color: #6a0dad;
+      width: 16px;
+      text-align: center;
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #4B0082;
+      background-color: rgba(75, 0, 130, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+    
+    .footer-social a:hover {
+      color: white;
+      background-color: #4B0082;
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+    }
+    
+    .copyright p {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #4B0082;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .social-container {
+        align-items: center;
+        margin-top: 10px;
+      }
+
+      .top-nav {
+        flex-direction: row;
+        padding: 0;
+        height: auto;
+        overflow: hidden;
+      }
+      
+      .nav-logo {
+        margin-left: 10px;
+      }
+      
+      .nav-logo img {
+        height: 50px;
+      }
+      
+      .top-nav ul {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0;
+        padding: 0 10px;
+        justify-content: flex-start;
+        width: calc(100% - 70px);
+      }
+      
+      .top-nav ul::-webkit-scrollbar {
+        display: none;
+      }
+      
+      .top-nav li {
+        margin: 0 5px;
+        flex: 0 0 auto;
+      }
+      
+      .top-nav a {
+        padding: 10px 12px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      
+      .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      
+      .footer-column h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .footer-social {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-logo img {
+        height: 40px;
+      }
+      
+      .top-nav a {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="favicon.png" type="image/png">
+</head>
+<body>
+
+  <!-- Hero Section -->
+<!-- Hero Section with Shared Overlay -->
+<section class="hero-section">
+  <!-- Shared Overlay for both nav + hero content -->
+  <div class="hero-overlay"></div>
+
+  <!-- Navigation Bar placed inside the hero-section so it's under the same overlay -->
+  <nav class="top-nav" id="navbar">
+    <div class="nav-logo">
+      <a href="index.html"><img src="favicon.png" alt="Small Logo"></a>
+    </div>
+    <ul>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="sermons.html">Sermons</a></li>
+      <li><a href="give.html" class="active">Give</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Content -->
+  <div class="hero-header">
+    <h1>Give to Support the Ministry</h1>
+    <p>"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, 
+       for God loves a cheerful giver." - <strong>2 Corinthians 9:7</strong></p>
+  </div>
+</section>
+
+  <!-- How We Give Section -->
+  <div class="giving-section">
+    <h2>How We Give</h2>
+    
+    <!-- Giving Options -->
+    <div class="giving-options">
+      <!-- M-Pesa Option -->
+      <div class="giving-option">
+        <div class="option-header">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>M-Pesa</h3>
+        </div>
+        <div class="option-content">
+          <div class="mpesa-poster">
+            <div class="mpesa-logo">
+              <i class="fas fa-money-bill-wave"></i> M-PESA
+            </div>
+            <h4>Support Our Ministry</h4>
+            <p>Send your contributions through</p>
+            <div class="till-number">TILL NUMBER: 297490</div>
+            <p>Sound of the Trumpet Global Ministry</p>
+          </div>
+          <p>You can send your tithes, offerings, and other contributions directly through M-Pesa using our Till Number.</p>
+        </div>
+      </div>
+
+      <!-- Cash Option -->
+      <div class="giving-option">
+        <div class="option-header">
+          <i class="fas fa-hand-holding-usd"></i>
+          <h3>Cash Giving</h3>
+        </div>
+        <div class="option-content">
+          <img src="/api/placeholder/100/100" alt="Offering envelopes" style="margin-bottom: 15px; border-radius: 50%;">
+          <p>Envelopes are provided during our church services for cash giving.</p>
+          <p>Please indicate whether your giving is for tithes, offerings, or specific church projects on the envelope.</p>
+          <p>You can place your envelope in the offering baskets during the service.</p>
+        </div>
+      </div>
+
+      <!-- Office Visit Option -->
+      <div class="giving-option">
+        <div class="option-header">
+          <i class="fas fa-church"></i>
+          <h3>Office Visit</h3>
+        </div>
+        <div class="option-content">
+          <p>You can visit our church office during office hours to give in person:</p>
+          <p><strong>Office Hours:</strong></p>
+          <p>Tuesdays & Fridays<br>
+          9:00 AM – 5:00 PM</p>
+          <p style="margin-top: 15px;"><strong>Location:</strong><br>
+          Kikuyu, behind Rubis</p>
+          <p style="margin-top: 15px;">Our church staff will be happy to assist you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripture Quote -->
+  <div class="scripture-quote">
+    <blockquote>
+      "Bring the whole tithe into the storehouse, that there may be food in my house. Test me in this," says the LORD Almighty, "and see if I will not throw open the floodgates of heaven and pour out so much blessing that there will not be room enough to store it."
+    </blockquote>
+    <cite>Malachi 3:10</cite>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Sound of the Trumpet Global Ministry</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kikuyu, behind Rubis</p>
+        <p><i class="fas fa-phone"></i> 020 353 6189</p>
+        <p><i class="fas fa-envelope"></i> Soundofthetrumpet@gmail.com</p>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="give.html">Give</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Service Times</h3>
+        <p><strong>Sunday Service:</strong> 9:00 AM – 12:45 PM</p>
+        <p><strong>Sunday School:</strong> 10:00 AM – 11:30 AM</p>
+        <p><strong>Office Hours:</strong><br>Tuesdays & Fridays<br>9:00 AM – 5:00 PM</p>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Connect With Us</h3>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/Oracle.prophecy" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/sot_church/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@soundofthetrumpetglobalmin9400" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.tiktok.com/@sotchurch" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <div class="gold-line"></div>
+      <p>&copy; 2025 Sound of the Trumpet Global Ministry. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Add scroll event listener for navigation overlay
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>

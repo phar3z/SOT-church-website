@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device, initial-scale=1.0">
+  <title>Sound of the Trumpet Global Ministry</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    /* Hero Section with Slideshow Background */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 120vh;
+      min-height: 850px;
+      overflow: hidden;
+    }
+
+    /* Slideshow as background */
+    .slideshow-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .slides-wrapper {
+      display: flex;
+      width: 800%; /* For 3 slides (100% * number of slides) */
+      height: 100%;
+      transition: transform 1s ease-in-out;
+    }
+
+    .mySlides {
+      width: 12.5%; /* 100% divided by number of slides */
+      height: 100%;
+      flex-shrink: 0;
+    }
+
+    .mySlides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Dark overlay for better text readability */
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 2;
+    }
+
+    /* Header content overlaid on slideshow */
+    .hero-header {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 1200px;
+      color: white;
+      text-align: center;
+      z-index: 3;
+      padding: 40px 20px;
+    }
+
+    .hero-header .title {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+      line-height: 1.2;
+    }
+
+    .hero-header .tagline {
+      font-size: clamp(16px, 3vw, 24px);
+      font-style: italic;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+    }
+
+    .hero-header .location {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(14px, 2.5vw, 20px);
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+    }
+
+    /* Navigation styles matching about.html */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      z-index: 2000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+      transition: all 0.3s ease;
+      box-shadow: none;
+    }
+
+    .top-nav.scrolled {
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      height: 60px;
+    }
+
+    .top-nav.scrolled .nav-logo img {
+      height: 50px;
+    }
+
+    .top-nav.scrolled a {
+      padding: 7px 16px;
+    }
+
+    .top-nav ul {
+      list-style-type: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+    }
+    
+    .nav-logo {
+      margin-left: 60px;
+    }
+    
+    .nav-logo a:hover {
+      background-color: transparent;
+    }
+    
+    .nav-logo img {
+      height: 80px;
+      width: auto;
+      vertical-align: middle;
+      transition: height 0.3s;
+    }
+
+    .top-nav li {
+      margin: 0 15px;
+    }
+
+    .top-nav a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+      transition: all 0.3s;
+    }
+
+    .top-nav a:hover {
+      color: #c5a8ff;
+    }
+    
+    /* Active page indicator */
+    .top-nav a.active {
+      color: #FFD700;
+    }
+
+    /* Mobile styles */
+    @media (max-width: 768px) {
+      .top-nav {
+        width: 100%;
+        flex-direction: row;
+        padding: 0;
+        height: auto;
+        overflow: hidden;
+        position: fixed;
+      }
+      
+      .nav-logo {
+        margin-left: 10px; /* Reduced margin on small screens */
+      }
+      
+      .nav-logo img {
+        height: 50px; /* Smaller logo on mobile */
+      }
+      
+      /* Create a horizontal scrollable menu */
+      .top-nav ul {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+        margin: 0;
+        padding: 0 10px;
+        justify-content: flex-start; /* Align items to start */
+        width: calc(100% - 70px); /* Account for logo */
+      }
+      
+      /* Hide scrollbar */
+      .top-nav ul::-webkit-scrollbar {
+        display: none;
+      }
+      
+      .top-nav li {
+        margin: 0 5px;
+        flex: 0 0 auto;
+      }
+      
+      .top-nav a {
+        padding: 10px 12px;
+        font-size: 14px; /* Smaller font on mobile */
+        white-space: nowrap;
+      }
+    }
+
+    /* Very small screens */
+    @media (max-width: 480px) {
+      .top-nav {
+        width: 100vw; /* Full width on very small screens */
+      }
+    }
+
+    /* NEW WEEKLY SCHEDULE STYLES */
+    .service-times {
+      background: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), url('background.png') no-repeat center center fixed;
+      background-size: cover;
+      padding: 60px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .service-times h2 {
+      font-size: 36px;
+      margin-bottom: 40px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .service-times h2:after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+
+    .schedule-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 0 auto;
+      max-width: 1200px;
+    }
+
+    .schedule-box {
+      background-color: rgba(255, 255, 255, 0.95);
+      color: #333;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 300px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .schedule-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+    
+    .schedule-box:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, #4B0082, #FFD700);
+    }
+
+    .schedule-box h3 {
+      color: #4B0082;
+      margin-bottom: 20px;
+      font-size: 22px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .schedule-box h3:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 2px;
+      background-color: #FFD700;
+    }
+
+    .schedule-box p {
+      font-size: 16px;
+      margin: 12px 0;
+      line-height: 1.6;
+    }
+    
+    .schedule-icon {
+      display: block;
+      font-size: 36px;
+      color: #4B0082;
+      margin-bottom: 20px;
+    }
+
+    /* CONNECT WITH US NEW STYLES */
+    .connect-section {
+      padding: 60px 20px;
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+    
+    .connect-section h2 {
+      font-size: 36px;
+      color: #4B0082;
+      margin-bottom: 40px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .connect-section h2:after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+    
+    .social-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .social-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      width: 200px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .social-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+    
+    .social-card-header {
+      padding: 20px 0;
+      background: linear-gradient(to right, #4B0082, #6a0dad);
+      color: white;
+    }
+    
+    .social-card-header i {
+      font-size: 32px;
+    }
+    
+    .social-card-body {
+      padding: 20px;
+    }
+    
+    .social-card-body h3 {
+      margin-bottom: 10px;
+      color: #4B0082;
+    }
+    
+    .social-card-body p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    
+    .social-btn {
+      display: inline-block;
+      padding: 8px 20px;
+      background-color: #4B0082;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    
+    .social-btn:hover {
+      background-color: #FFD700;
+      color: #4B0082;
+    }
+
+     .events-section {
+    background: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), url('background2.png') no-repeat center center fixed;
+    background-size: cover;
+    padding: 60px 20px;
+    text-align: center;
+    color: #4B0082;
+  }
+
+  .events-section h2 {
+    font-size: 42px;
+    margin-bottom: 40px;
+    color: #4B0082;
+    position: relative;
+    display: inline-block;
+  }
+  
+  .events-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    border-radius: 2px;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .event-card {
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .event-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  }
+
+  .event-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid #FFD700;
+  }
+
+  .event-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .event-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #4B0082;
+    margin-bottom: 10px;
+  }
+
+  .event-details {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+
+  .see-event-btn {
+    display: inline-block;
+    background: linear-gradient(45deg, #4B0082, #6a0dad);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 4px 15px rgba(75, 0, 130, 0.3);
+  }
+  
+  .see-event-btn:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #FFD700, #FFC400);
+    transition: all 0.4s ease;
+    z-index: -1;
+  }
+  
+  .see-event-btn:hover {
+    color: #4B0082;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(75, 0, 130, 0.4);
+  }
+  
+  .see-event-btn:hover:before {
+    left: 0;
+  }
+  
+  .see-event-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(75, 0, 130, 0.3);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 600px) {
+    .hero-section {
+	  width: 100%;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .slideshow-container {
+	  width: 100%;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .events-grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .events-section h2 {
+      font-size: 36px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .events-section {
+      padding: 40px 15px;
+    }
+    
+    .events-grid {
+      grid-template-columns: 1fr;
+      max-width: 300px;
+    }
+    
+    .events-section h2 {
+      font-size: 32px;
+    }
+  }
+    /* Map Section Styles */
+    .map-section {
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      margin-bottom: 90px;
+    }
+    
+    .map-section h2 {
+      font-size: 36px;
+      margin-bottom: 50px; /* Increased space after the title */
+      color: #4B0082;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .map-section::after {
+      content: "";
+      position: absolute;
+      top: 100px; /* Increased to account for more space after title */
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to left, rgba(75, 0, 130, 0.4), rgba(255, 215, 0, 0.2)), url('background3.png') no-repeat right center; /* Added gradient tint and changed positioning */
+      background-size: cover;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .map-section h2 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      color: #4B0082;
+    }
+
+    .map-container {
+      width: 100%;
+      max-width: 800px;
+      height: 450px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .map-address {
+      margin-top: 20px;
+      margin-bottom: 40px;
+      font-size: 18px;
+      color: white;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+      font-weight: bold;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Footer Styles */
+    footer {
+      background-color: #d8d0e8; /* Soft lavender color */
+      color: #4B0082; /* Dark purple text for contrast on lavender */
+      padding: 40px 20px 20px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 30px;
+    }
+    
+    .footer-column {
+      flex: 1;
+      min-width: 250px;
+    }
+    
+    .footer-column h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #4B0082; /* Dark purple for headings */
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+    
+    .footer-column p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+    
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-column ul li {
+      margin-bottom: 8px;
+    }
+    
+    .footer-column ul li a {
+      color: #4B0082;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-column ul li a:hover {
+      color: #6a0dad; /* Slightly different purple on hover */
+    }
+    
+    .footer-column i {
+      margin-right: 8px;
+      color: #6a0dad; /* Slightly different purple for icons */
+      width: 16px;
+      text-align: center;
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #4B0082;
+      background-color: rgba(75, 0, 130, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+    
+    .footer-social a:hover {
+      color: white;
+      background-color: #4B0082;
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+    }
+    
+    .copyright p {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #4B0082;
+    }
+
+    .gold-line {
+      height: 4px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+      margin-top: 20px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 3000;
+      padding-top: 100px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.9);
+    }
+
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 80vh;
+      border: 5px solid #FFD700;
+      border-radius: 10px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 3001;
+    }
+    
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+
+  <!-- Navigation positioned at the top of hero section -->
+  <section class="hero-section">
+    <nav class="top-nav" id="navbar">
+      <div class="nav-logo">
+        <a href="index.html"><img src="favicon.png" alt="Small Logo"></a>
+      </div>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="sermons.html">Sermons</a></li>
+        <li><a href="give.html">Give</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    <!-- Slideshow Background -->
+    <div class="slideshow-container">
+      <div class="slides-wrapper">
+        <div class="mySlides"><img src="slide1.webp" alt="Slide 1"></div>
+		<div class="mySlides"><img src="slide2.webp" alt="Slide 2"></div>
+        <div class="mySlides"><img src="ladies.png" alt="Slide 3"></div>
+		<div class="mySlides"><img src="slide3.jpg" alt="Slide 4"></div>
+		<div class="mySlides"><img src="slide5.webp" alt="Slide 5"></div>
+		<div class="mySlides"><img src="slide4.webp" alt="Slide 6"></div>
+        <div class="mySlides"><img src="church.webp" alt="Slide 7"></div>
+		<div class="mySlides"><img src="slide1.png" alt="Slide 1 (duplicate)"></div>
+      </div>
+    </div>
+
+    <!-- Dark overlay for better text readability -->
+    <div class="hero-overlay"></div>
+
+    <!-- Header content overlaid on slideshow -->
+    <div class="hero-header">
+      <div class="title">Sound of the Trumpet Global Ministry</div>
+      <div class="tagline">Raising a people of influence and honor</div>
+      </div>
+      <div class="hero-social">
+        <a href="https://www.facebook.com/Oracle.prophecy" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/sot_church/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@soundofthetrumpetglobalmin9400" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@sotchurch" target="_blank"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly Schedule - NEW DESIGN -->
+  <section class="service-times">
+    <h2>Weekly Schedule</h2>
+    <div class="schedule-container">
+      <div class="schedule-box">
+        <i class="fas fa-church schedule-icon"></i>
+        <h3>Sunday Services</h3>
+        <p><strong>Main Service:</strong> 9:00 AM – 12:45 PM</p>
+        <p><strong>Sunday School:</strong> 10:00 AM – 11:30 AM</p>
+      </div>
+      
+      <div class="schedule-box">
+        <i class="fas fa-calendar-alt schedule-icon"></i>
+        <h3>Office Days</h3>
+        <p><strong>Tuesdays & Fridays:</strong> 9:00 AM – 5:00 PM</p>
+        <p>Visit us for inquiries, counseling, or to schedule meetings</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect With Us Online - NEW DESIGN -->
+  <section class="connect-section">
+    <h2>Connect With Us Online</h2>
+    <div class="social-grid">
+      <div class="social-card">
+        <div class="social-card-header">
+          <i class="fab fa-facebook-f"></i>
+        </div>
+        <div class="social-card-body">
+          <h3>Facebook</h3>
+          <p>Follow our updates and live streams</p>
+          <a href="https://www.facebook.com/Oracle.prophecy" target="_blank" class="social-btn">Follow Us</a>
+        </div>
+      </div>
+      
+      <div class="social-card">
+        <div class="social-card-header">
+          <i class="fab fa-instagram"></i>
+        </div>
+        <div class="social-card-body">
+          <h3>Instagram</h3>
+          <p>See our photos and event highlights</p>
+          <a href="https://www.instagram.com/sot_church/" target="_blank" class="social-btn">Follow Us</a>
+        </div>
+      </div>
+      
+      <div class="social-card">
+        <div class="social-card-header">
+          <i class="fab fa-youtube"></i>
+        </div>
+        <div class="social-card-body">
+          <h3>YouTube</h3>
+          <p>Watch our sermons and teachings</p>
+          <a href="https://www.youtube.com/@soundofthetrumpetglobalmin9400" target="_blank" class="social-btn">Subscribe</a>
+        </div>
+      </div>
+      
+      <div class="social-card">
+        <div class="social-card-header">
+          <i class="fab fa-tiktok"></i>
+        </div>
+        <div class="social-card-body">
+          <h3>TikTok</h3>
+          <p>Short inspirational content</p>
+          <a href="https://www.tiktok.com/@sotchurch" target="_blank" class="social-btn">Follow Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Upcoming Events -->
+  <section class="events-section" id="events">
+  <h2>Upcoming Events</h2>
+
+  <div class="events-grid">
+    <!-- Event Card 1 -->
+   <div class="event-card">
+      <img src="incense.png" alt="Night Of Incense" class="event-image">
+      <div class="event-content">
+        <div>
+          <h3 class="event-title">Night Of Incense</h3>
+          <p class="event-details">High Praise, Spontaneous Worship & Prophetic Proclamation.</p>
+        </div>
+        <button class="see-event-btn" onclick="openModal('incense.png')">View Details</button>
+      </div>
+    </div>
+    
+    <!-- Event Card 4 -->
+    <div class="event-card">
+      <img src="maturityclass.png" alt="Maturity Class" class="event-image">
+      <div class="event-content">
+        <div>
+          <h3 class="event-title">Spiritual Maturity Class</h3>
+          <p class="event-details">Grow deeper in your faith through our comprehensive spiritual development program.</p>
+        </div>
+        <button class="see-event-btn" onclick="openModal('maturityclass.png')">View Details</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Redesigned Find Us Section -->
+<section class="find-us-section" id="find-us">
+  <div class="find-us-container">
+    <div class="find-us-content">
+      <div class="find-us-info">
+        <h2>FIND US</h2>
+        <div class="address-card">
+          <div class="address-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="address-details">
+            <h3>Sound of the Trumpet Global Ministry</h3>
+            <p>Kikuyu, behind Rubis</p>
+            <p>Nairobi, Kenya</p>
+            <a href="https://maps.app.goo.gl/jYrPhTvbfMgS6WPR8" class="directions-btn" target="_blank">
+              <i class="fas fa-directions"></i> Get Directions
+            </a>
+          </div>
+        </div>
+        
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+254 20 3536 189</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>Soundofthetrumpet@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Office Hours: Tuesdays & Fridays, 9AM - 5PM</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.879131747303!2d36.66358276267391!3d-1.2432142945830615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1f70648b70ed%3A0xdde0ba2cbbd5f5ac!2ssound%20Of%20The%20Trumpet%20global%20ministry!5e0!3m2!1sen!2ske!4v1746695363654!5m2!1sen!2ske"
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Find Us Section Styling */
+  .find-us-section {
+  padding: 60px 0;
+  background: linear-gradient(rgba(75, 0, 130, 0.2), rgba(255, 215, 0, 0.1)), 
+              url('SOT995.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-attachment: fixed;
+  position: relative;
+}
+  
+  .find-us-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .find-us-content {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    align-items: stretch;
+  }
+  
+  .find-us-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .find-us-info h2 {
+    font-size: 36px;
+    color: #4B0082;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+  }
+  
+  .find-us-info h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+  }
+  
+  .address-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    margin-bottom: 30px;
+    transition: transform 0.3s ease;
+  }
+  
+  .address-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  .address-icon {
+    flex: 0 0 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #4B0082, #6a0dad);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+  }
+  
+  .address-icon i {
+    font-size: 24px;
+    color: #FFD700;
+  }
+  
+  .address-details {
+    flex: 1;
+  }
+  
+  .address-details h3 {
+    color: #4B0082;
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  
+  .address-details p {
+    color: #555;
+    margin-bottom: 5px;
+    font-size: 16px;
+  }
+  
+  .directions-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #4B0082, #6a0dad);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+  
+  .directions-btn:hover {
+    background: linear-gradient(135deg, #6a0dad, #4B0082);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .directions-btn i {
+    margin-right: 8px;
+  }
+  
+  .contact-info {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .contact-item:last-child {
+    margin-bottom: 0;
+  }
+  
+  .contact-item i {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #4B0082, #6a0dad);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFD700;
+    margin-right: 15px;
+    font-size: 16px;
+  }
+  
+  .contact-item span {
+    color: #555;
+    font-size: 16px;
+  }
+  
+  .map-container {
+    flex: 1;
+    height: 450px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    position: relative;
+    border: 5px solid white;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 992px) {
+    .find-us-content {
+      flex-direction: column;
+    }
+    
+    .map-container {
+      height: 350px;
+      margin-top: 20px;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .address-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .address-icon {
+      margin: 0 auto 15px;
+    }
+    
+    .find-us-info h2::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    .find-us-info h2 {
+      text-align: center;
+    }
+    
+    .contact-item {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .contact-item i {
+      margin: 0 auto 10px;
+    }
+  }
+</style>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Sound of the Trumpet Global Ministry</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kikuyu, behind Rubis</p>
+        <p><i class="fas fa-phone"></i> 020 353 6189</p>
+        <p><i class="fas fa-envelope"></i> Soundofthetrumpet@gmail.com</p>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="give.html">Give</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Service Times</h3>
+        <p><strong>Sunday Service:</strong> 9:00 AM – 12:45 PM</p>
+        <p><strong>Sunday School:</strong> 10:00 AM – 11:30 AM</p>
+        <p><strong>Office Hours:</strong><br>Tuesdays & Fridays<br>9:00 AM – 5:00 PM</p>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Connect With Us</h3>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/Oracle.prophecy" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/sot_church/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@soundofthetrumpetglobalmin9400" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.tiktok.com/@sotchurch" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <div class="gold-line"></div>
+      <p>&copy; 2025 Sound of the Trumpet Global Ministry. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Modal -->
+  <div id="flyerModal" class="modal" onclick="closeModal()">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <script>
+let slideIndex = 1;
+let slideTimer;
+let slidesWrapper;
+const totalSlides = 7; // Original number of slides (not including duplicate)
+const totalSlidesWithDuplicate = 8; // Including the duplicate first slide
+
+// Initialize slides when page loads
+document.addEventListener('DOMContentLoaded', function() {
+  slidesWrapper = document.querySelector('.slides-wrapper');
+  showSlides(slideIndex);
+  startSlideTimer();
+});
+
+// Start automatic slideshow timer
+function startSlideTimer() {
+  clearTimeout(slideTimer);
+  slideTimer = setTimeout(function() {
+    slideIndex++;
+    showSlides(slideIndex);
+  }, 5000); // 5 seconds per slide
+}
+
+function showSlides(n) {
+  // Reset timer when changing slides
+  clearTimeout(slideTimer);
+  
+  // Calculate the correct transform percentage
+  // Each slide is 12.5% wide (100% ÷ 8), so we move by that amount times (slideIndex - 1)
+  const translateX = -((slideIndex - 1) * (100 / totalSlidesWithDuplicate));
+  
+  // Move the slides wrapper to show the current slide
+  if (slidesWrapper) {
+    slidesWrapper.style.transform = `translateX(${translateX}%)`;
+  }
+  
+  // Special handling for seamless loop
+  if (slideIndex > totalSlides) {
+    // We've reached the duplicate slide (slide 8), so after the transition completes,
+    // reset to slide 1 without animation
+    setTimeout(() => {
+      slideIndex = 1;
+      slidesWrapper.style.transition = 'none'; // Disable transition temporarily
+      slidesWrapper.style.transform = 'translateX(0%)'; // Jump to first slide
+      
+      // Re-enable transition after a brief moment
+      setTimeout(() => {
+        slidesWrapper.style.transition = 'transform 1s ease-in-out';
+      }, 50);
+    }, 1000); // Wait for the current transition to complete (1s)
+  }
+  
+  // Handle manual navigation backwards
+  if (n < 1) {
+    slideIndex = totalSlides;
+    const translateX = -((slideIndex - 1) * (100 / totalSlidesWithDuplicate));
+    slidesWrapper.style.transform = `translateX(${translateX}%)`;
+  }
+  
+  // Restart the timer
+  startSlideTimer();
+}
+
+// Optional: Add manual controls (you can remove this if not needed)
+function nextSlide() {
+  slideIndex++;
+  showSlides(slideIndex);
+}
+
+function prevSlide() {
+  slideIndex--;
+  showSlides(slideIndex);
+}
+
+// Optional: Pause on hover
+document.querySelector('.slideshow-container').addEventListener('mouseenter', function() {
+  clearTimeout(slideTimer);
+});
+
+document.querySelector('.slideshow-container').addEventListener('mouseleave', function() {
+  startSlideTimer();
+});
+
+// Add keyframe animation for ripple effect
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes ripple {
+    0% {
+      width: 0;
+      height: 0;
+      opacity: 0.5;
+    }
+    100% {
+      width: 300px;
+      height: 300px;
+      opacity: 0;
+    }
+  }
+`;
+document.head.appendChild(style);
+
+function openModal(imageSrc) {
+  const modal = document.getElementById("flyerModal");
+  const modalImg = document.getElementById("modalImage");
+  modal.style.display = "block";
+  modalImg.src = imageSrc;
+}
+
+function closeModal() {
+  document.getElementById("flyerModal").style.display = "none";
+}
+// Add scroll event listener for navigation overlay
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+</script>
+
+</body>
+</html>

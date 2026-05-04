@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Events - Sound of the Trumpet Global Ministry</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: url('background.png') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .gold-line {
+      height: 4px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+      margin-top: 20px;
+    }
+
+    /* Updated Navigation Styles to match give.html */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      z-index: 2000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+      transition: all 0.3s ease;
+      box-shadow: none;
+    }
+
+    .top-nav.scrolled {
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      height: 60px;
+    }
+
+    .top-nav.scrolled .nav-logo img {
+      height: 50px;
+    }
+
+    .top-nav.scrolled a {
+      padding: 7px 16px;
+    }
+
+    .top-nav ul {
+      list-style-type: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+    }
+    
+    .nav-logo {
+      margin-left: 60px;
+      z-index: 2001;
+    }
+    
+    .nav-logo a:hover {
+      background-color: transparent;
+    }
+    
+    .nav-logo img {
+      height: 80px;
+      width: auto;
+      vertical-align: middle;
+      transition: height 0.3s;
+    }
+
+    .top-nav li {
+      margin: 0 15px;
+    }
+
+    .top-nav a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+      transition: all 0.3s;
+    }
+
+    .top-nav a:hover {
+      color: #c5a8ff;
+    }
+    
+    .top-nav a.active {
+      color: #FFD700;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      background: url('events.webp') no-repeat center center;
+      background-size: cover;
+      background-attachment: fixed;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero-header {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      color: white;
+      text-align: center;
+      width: 95%;
+      max-width: 1000px;
+      padding: 20px;
+    }
+
+    .hero-header h1 {
+      font-size: clamp(28px, 6vw, 64px);
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      margin-bottom: 20px;
+    }
+
+    .hero-header p {
+      font-size: clamp(16px, 3vw, 20px);
+      line-height: 1.6;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    }
+
+    /* Events Section */
+    .events-section {
+      padding: 40px 15px;
+      background-color: rgba(255, 255, 255, 0.95);
+      margin-top: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .events-section h2 {
+      font-size: clamp(26px, 5vw, 32px);
+      color: #4B0082;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+    }
+
+    .events-section h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+
+    .events-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      padding: 20px 0;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .event-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .event-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 3px solid #4B0082;
+    }
+
+    .event-tag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: #FFD700;
+      color: #4B0082;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .event-content {
+      padding: 20px;
+    }
+
+    .event-title {
+      color: #4B0082;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .event-details {
+      margin-bottom: 15px;
+    }
+
+    .event-details p {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .event-details i {
+      color: #4B0082;
+      margin-right: 8px;
+      width: 18px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .event-description {
+      color: #666;
+      margin-bottom: 15px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .event-actions {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .view-details-btn {
+      padding: 10px 20px;
+      background-color: #4B0082;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .view-details-btn:hover {
+      background-color: #6a0dad;
+      transform: translateY(-2px);
+    }
+
+    .reminder-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #f1f1f1;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .reminder-btn i {
+      color: #4B0082;
+      font-size: 16px;
+    }
+
+    .reminder-btn:hover {
+      background-color: #FFD700;
+    }
+
+    /* Scripture Quote */
+    .scripture-quote {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('background.png') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      text-align: center;
+      padding: 40px 15px;
+      margin: 20px 0;
+    }
+
+    .scripture-quote blockquote {
+      font-size: clamp(18px, 4vw, 24px);
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .scripture-quote cite {
+      display: block;
+      margin-top: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #FFD700;
+    }
+
+    /* Calendar Section */
+    .calendar-section {
+      padding: 40px 15px;
+      background-color: rgba(255, 255, 255, 0.95);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .calendar-section h2 {
+      font-size: clamp(26px, 5vw, 32px);
+      color: #4B0082;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .calendar-section h2:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+
+    .calendar-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .calendar-container iframe {
+      width: 100%;
+      min-height: 500px;
+    }
+
+    /* Footer Styles */
+    footer {
+      background-color: #d8d0e8;
+      color: #4B0082;
+      padding: 30px 15px 15px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .footer-container {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-column {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .footer-column h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #4B0082;
+      position: relative;
+      padding-bottom: 8px;
+      text-align: center;
+    }
+    
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+    
+    .footer-column p {
+      margin: 6px 0;
+      line-height: 1.5;
+      font-size: 14px;
+      text-align: center;
+    }
+    
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+      text-align: center;
+    }
+    
+    .footer-column ul li {
+      margin-bottom: 6px;
+    }
+    
+    .footer-column ul li a {
+      color: #4B0082;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-size: 14px;
+    }
+    
+    .footer-column ul li a:hover {
+      color: #6a0dad;
+    }
+    
+    .footer-column i {
+      margin-right: 6px;
+      color: #6a0dad;
+      width: 16px;
+      text-align: center;
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+      justify-content: center;
+    }
+    
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #4B0082;
+      background-color: rgba(75, 0, 130, 0.1);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+    
+    .footer-social a:hover {
+      color: white;
+      background-color: #4B0082;
+      transform: translateY(-2px);
+    }
+    
+    .copyright {
+      text-align: center;
+      margin-top: 25px;
+      padding-top: 15px;
+    }
+    
+    .copyright p {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #4B0082;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 15px;
+      left: 15px;
+      background-color: #4B0082;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.3s;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast i {
+      margin-right: 10px;
+      font-size: 18px;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 4000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      overflow: auto;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .modal.show {
+      opacity: 1;
+    }
+    
+    .modal-content {
+      display: block;
+      margin: 5% auto;
+      max-width: 90%;
+      max-height: 80%;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+      animation: zoom 0.3s ease;
+    }
+    
+    @keyframes zoom {
+      from {transform: scale(0.9); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      color: #f1f1f1;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 4001;
+    }
+    
+    .close-modal:hover,
+    .close-modal:focus {
+      color: #FFD700;
+      text-decoration: none;
+    }
+    
+    /* Responsive adjustments for modal */
+    @media (max-width: 768px) {
+      .modal-content {
+        margin: 15% auto;
+        max-width: 95%;
+      }
+      
+      .close-modal {
+        top: 15px;
+        right: 25px;
+        font-size: 30px;
+      }
+    }
+
+    /* Media Queries */
+    @media (min-width: 768px) {
+      .top-nav {
+        padding: 0 20px;
+      }
+      
+      .nav-logo {
+        margin-left: 20px;
+      }
+      
+      .top-nav a {
+        padding: 14px 16px;
+        font-size: 16px;
+      }
+
+      .events-grid {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .footer-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 30px;
+      }
+
+      .footer-column {
+        min-width: 200px;
+        text-align: left;
+      }
+
+      .footer-column h3,
+      .footer-column p,
+      .footer-column ul {
+        text-align: left;
+      }
+
+      .footer-column h3::after {
+        left: 0;
+        transform: none;
+      }
+
+      .footer-social {
+        justify-content: flex-start;
+      }
+
+      .toast {
+        right: 20px;
+        left: auto;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .nav-logo {
+        margin-left: 40px;
+      }
+
+      .top-nav a {
+        padding: 14px 20px;
+      }
+
+      .event-card {
+        width: 350px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-nav {
+        flex-direction: row;
+        padding: 0;
+        height: auto;
+        overflow: hidden;
+      }
+      
+      .nav-logo {
+        margin-left: 10px;
+      }
+      
+      .nav-logo img {
+        height: 50px;
+      }
+      
+      .top-nav ul {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0;
+        padding: 0 10px;
+        justify-content: flex-start;
+        width: calc(100% - 70px);
+      }
+      
+      .top-nav ul::-webkit-scrollbar {
+        display: none;
+      }
+      
+      .top-nav li {
+        margin: 0 5px;
+        flex: 0 0 auto;
+      }
+      
+      .top-nav a {
+        padding: 10px 12px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-logo img {
+        height: 40px;
+      }
+      
+      .top-nav a {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="favicon.png" type="image/png">
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <!-- Shared Overlay for both nav + hero content -->
+    <div class="hero-overlay"></div>
+
+    <!-- Navigation Bar placed inside the hero-section so it's under the same overlay -->
+    <nav class="top-nav" id="navbar">
+      <div class="nav-logo">
+        <a href="index.html"><img src="favicon.png" alt="Small Logo"></a>
+      </div>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="sermons.html">Sermons</a></li>
+        <li><a href="give.html">Give</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="hero-header">
+      <h1>Upcoming Events</h1>
+      <p>Join us for transformative events and be part of a life-changing experience. Connect with us, grow in faith, and discover your purpose in God's kingdom.</p>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <div class="events-section">
+    <h2>Join Our Upcoming Events</h2>
+    
+    <!-- Events Grid -->
+    <div class="events-grid">
+      <!-- 15th Anniversary Conference -->
+      <div class="event-card">
+        <img src="incense.png" alt="Night Of Incense" class="event-image">
+        <span class="event-tag">Worship Experience</span>
+        <div class="event-content">
+          <h3 class="event-title">Night of Incense</h3>
+          <div class="event-details">
+            <p><i class="far fa-calendar-alt"></i> October 17th, 2025</p>
+            <p><i class="far fa-clock"></i> 9:00 PM - 5:00 AM</p>
+            <p><i class="fas fa-map-marker-alt"></i> SOT Church Auditorium, Kikuyu</p>
+          </div>
+          <p class="event-description">Incense: A Night of Worship Rising Like Fragrance Before the Throne. An evening set apart for Jesus — where songs, prayers, and hearts are lifted in one voice. Together, we pour out our worship as incense before the Lord.</p>
+          <div class="event-actions">
+            <button class="view-details-btn" onclick="openModal('incense.png')">See Poster</button>
+            <button class="reminder-btn" onclick="showToast('Reminder set for the Night Of Incense!')"><i class="far fa-bell"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spiritual Maturity Class -->
+      <div class="event-card">
+        <img src="maturityclass.png" alt="Spiritual Maturity Class" class="event-image">
+        <span class="event-tag">Class</span>
+        <div class="event-content">
+          <h3 class="event-title">Spiritual Maturity Class</h3>
+          <div class="event-details">
+            <p><i class="far fa-calendar-alt"></i> Every Saturday</p>
+            <p><i class="far fa-clock"></i> 2:00 PM - 4:00 PM</p>
+            <p><i class="fas fa-map-marker-alt"></i> SOT Learning Center</p>
+          </div>
+          <p class="event-description">Enroll in our comprehensive spiritual growth classes designed to help you mature in your faith journey. Learn about prayer, Bible study, spiritual gifts, and Christian living.</p>
+          <div class="event-actions">
+            <button class="view-details-btn" onclick="showToast('Contact the church office for enrollment details!')">Enroll Now</button>
+            <button class="reminder-btn" onclick="showToast('Reminder set for Spiritual Maturity Class!')"><i class="far fa-bell"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripture Quote -->
+  <div class="scripture-quote">
+    <blockquote>
+      "Let us hold fast the confession of our hope without wavering, for He who promised is faithful. And let us consider one another in order to stir up love and good works, not forsaking the assembling of ourselves together, as is the manner of some, but exhorting one another, and so much the more as you see the Day approaching."
+    </blockquote>
+    <cite>Hebrews 10:23-25</cite>
+  </div>
+
+  <!-- Calendar Section -->
+  <section class="calendar-section" id="calendar">
+    <h2>Events Calendar</h2>
+    <div class="calendar-container">
+      
+      <iframe src="https://calendar.google.com/calendar/embed?src=sotglobalministry1%40gmail.com&ctz=Africa%2FNairobi" style="border: 0" width="800" height="600" frameborder="0" scrolling="no"></iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Sound of the Trumpet Global Ministry</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kikuyu, behind Rubis</p>
+        <p><i class="fas fa-phone"></i> 020 353 6189</p>
+        <p><i class="fas fa-envelope"></i>soundofthetrumpet@gmail.com</p>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="give.html">Give</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Service Times</h3>
+        <p><strong>Sunday Service:</strong> 9:00 AM – 12:45 PM</p>
+        <p><strong>Sunday School:</strong> 10:00 AM – 11:30 AM</p>
+        <p><strong>Office Hours:</strong><br>Tuesdays & Fridays<br>9:00 AM – 5:00 PM</p>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Connect With Us</h3>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/Oracle.prophecy" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/sot_church/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@soundofthetrumpetglobalmin9400" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.tiktok.com/@sotchurch" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <div class="gold-line"></div>
+      <p>&copy; 2025 Sound of the Trumpet Global Ministry. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- Modal for displaying posters -->
+  <div id="posterModal" class="modal">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <script>
+    // Add scroll event listener for navigation overlay
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      
+      toastMessage.textContent = message;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Modal functions for displaying posters
+    function openModal(imageSrc) {
+      const modal = document.getElementById('posterModal');
+      const modalImg = document.getElementById('modalImage');
+      
+      modal.style.display = "block";
+      modalImg.src = imageSrc;
+      
+      // Add show class after a small delay to trigger the transition
+      setTimeout(() => {
+        modal.classList.add('show');
+      }, 10);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('posterModal');
+      modal.classList.remove('show');
+      
+      // Wait for transition to complete before hiding
+      setTimeout(() => {
+        modal.style.display = "none";
+      }, 300);
+    }
+
+    // Close modal when clicking outside the image
+    window.addEventListener('click', function(event) {
+      const modal = document.getElementById('posterModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Sound of the Trumpet Global Ministry</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: url('background.png') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Navigation - Exactly matches about.html */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      z-index: 2000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+      transition: all 0.3s;
+      box-shadow: none;
+    }
+
+    .top-nav.shrink {
+      height: 60px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .top-nav ul {
+      list-style-type: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+    }
+    
+    .nav-logo {
+      margin-left: 80px;
+    }
+    
+    /* Logo hover effect specifically excluded to match about.html */
+    .nav-logo a:hover {
+      background-color: transparent;
+    }
+    
+    .nav-logo img {
+      height: 80px;
+      width: auto;
+      vertical-align: middle;
+      transition: height 0.3s;
+    }
+
+    .top-nav.shrink .nav-logo img {
+      height: 50px;
+    }
+
+    .top-nav li {
+      margin: 0 15px;
+    }
+
+    .top-nav a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: padding 0.3s;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    }
+
+    .top-nav.shrink a {
+      padding: 7px 16px;
+    }
+
+    .top-nav a:hover {
+      background-color: transparent;
+      color: #c5a8ff;
+    }
+    
+    .top-nav a.active {
+      color: #FFD700;
+    }
+
+    /* Mobile styles matching about.html exactly */
+    @media (max-width: 768px) {
+      .top-nav {
+        width: 100%;
+        flex-direction: row;
+        padding: 0;
+        height: auto;
+        overflow: hidden;
+        position: fixed;
+      }
+      
+      .nav-logo {
+        margin-left: 10px;
+      }
+      
+      .nav-logo img {
+        height: 50px;
+      }
+      
+      /* Create a horizontal scrollable menu like about.html */
+      .top-nav ul {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0;
+        padding: 0 10px;
+        justify-content: flex-start;
+        width: calc(100% - 70px);
+      }
+      
+      /* Hide scrollbar like about.html */
+      .top-nav ul::-webkit-scrollbar {
+        display: none;
+      }
+      
+      .top-nav li {
+        margin: 0 5px;
+        flex: 0 0 auto;
+      }
+      
+      .top-nav a {
+        padding: 10px 12px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-nav {
+        width: 100vw;
+      }
+    }
+
+    /* Rest of your existing CSS remains unchanged */
+    body {
+      margin: 0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .gold-line {
+      height: 4px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+      margin-top: 20px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      background: url('contact.jpg') no-repeat center center/cover;
+      background-attachment: fixed;
+      overflow: hidden;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero-header {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      color: white;
+      text-align: center;
+      width: 90%;
+      max-width: 1000px;
+      padding: 20px;
+    }
+
+    .hero-header h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .hero-header p {
+      font-size: clamp(16px, 3vw, 20px);
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* Main Content */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      background: white;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact-info, .contact-form {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .contact-info h2, .contact-form h2 {
+      color: #4B0082;
+      font-size: 24px;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .contact-info h2::after, 
+    .contact-form h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon {
+      flex: 0 0 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #4B0082, #6a0dad);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      color: #FFD700;
+    }
+
+    .contact-icon i {
+      font-size: 18px;
+    }
+
+    .contact-text h3 {
+      color: #4B0082;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .contact-text p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    .social-links {
+      margin-top: 25px;
+    }
+
+    .social-links h3 {
+      color: #4B0082;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .social-links-grid {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #4B0082, #6a0dad);
+      border-radius: 50%;
+      color: #FFD700;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 10px rgba(75, 0, 130, 0.3);
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #4B0082;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #4B0082;
+      box-shadow: 0 0 0 2px rgba(75, 0, 130, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: linear-gradient(45deg, #4B0082, #6a0dad);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(75, 0, 130, 0.3);
+    }
+
+    /* Prayer Request */
+    .prayer-request {
+      margin-top: 40px;
+      background: linear-gradient(rgba(75, 0, 130, 0.8), rgba(75, 0, 130, 0.8)), url('prayer-bg.png') no-repeat center center/cover;
+      border-radius: 10px;
+      padding: 30px;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prayer-request::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+    }
+
+    .prayer-request h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .prayer-request h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+
+    .prayer-request p {
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .prayer-btn {
+      background: #FFD700;
+      color: #4B0082;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .prayer-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background: white;
+      margin: 5% auto;
+      max-width: 600px;
+      width: 90%;
+      border-radius: 10px;
+      box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+      position: relative;
+      animation: modalFadeIn 0.4s;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      color: #4B0082;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .close-modal:hover {
+      color: #6a0dad;
+      transform: scale(1.1);
+    }
+
+    .modal h2 {
+      color: #4B0082;
+      text-align: center;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      position: relative;
+    }
+
+    .modal h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+
+    .modal-description {
+      text-align: center;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* Map Section */
+    .map-section {
+      padding: 40px 20px;
+      background: #f9f9f9;
+    }
+
+    .map-section h2 {
+      text-align: center;
+      color: #4B0082;
+      font-size: 32px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .map-section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+
+    .map-container {
+      width: 100%;
+      max-width: 1000px;
+      height: 400px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      border: 5px solid white;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #d8d0e8;
+      color: #4B0082;
+      padding: 40px 20px 20px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-column h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    }
+
+    .footer-column p, 
+    .footer-column li {
+      margin-bottom: 8px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column a {
+      color: #4B0082;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: #6a0dad;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(75, 0, 130, 0.1);
+      border-radius: 50%;
+      color: #4B0082;
+      transition: all 0.3s;
+    }
+
+    .footer-social a:hover {
+      background: #4B0082;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(75, 0, 130, 0.1);
+    }
+
+    .gold-line {
+      height: 4px;
+      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+      margin: 20px auto;
+      max-width: 200px;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-header h1 {
+        font-size: 36px;
+      }
+      
+      .hero-header p {
+        font-size: 16px;
+      }
+      
+      .contact-section {
+        padding: 40px 15px;
+      }
+      
+      .prayer-request {
+        padding: 25px 15px;
+      }
+      
+      .prayer-request h2 {
+        font-size: 24px;
+      }
+      
+      .map-section h2 {
+        font-size: 28px;
+      }
+      
+      .map-container {
+        height: 350px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-logo {
+        margin-left: 0;
+      }
+      
+      .hero-header h1 {
+        font-size: 32px;
+      }
+      
+      .contact-info, 
+      .contact-form {
+        padding: 20px;
+      }
+      
+      .contact-icon {
+        width: 35px;
+        height: 35px;
+        margin-right: 10px;
+      }
+      
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-column {
+        text-align: center;
+      }
+      
+      .footer-column h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .footer-social {
+        justify-content: center;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="favicon.png" type="image/png">
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+
+    <!-- Navigation - Exactly matches about.html -->
+    <nav class="top-nav" id="navbar">
+      <div class="nav-logo">
+        <a href="index.html"><img src="favicon.png" alt="Church Logo"></a>
+      </div>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="sermons.html">Sermons</a></li>
+        <li><a href="give.html">Give</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html" class="active">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="hero-header">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you! Reach out with questions, prayer requests, or to learn more about our ministry.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h2>Get In Touch</h2>
+          
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-text">
+                <h3>Our Location</h3>
+                <p>Sound of the Trumpet Global Ministry<br>Kikuyu, behind Rubis<br>Nairobi, Kenya</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <div class="contact-text">
+                <h3>Phone Number</h3>
+                <p>020 353 6189</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-text">
+                <h3>Email Address</h3>
+                <p>Soundofthetrumpet@gmail.com</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="contact-text">
+                <h3>Office Hours</h3>
+                <p>Tuesdays & Fridays: 9:00 AM – 5:00 PM</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="social-links">
+            <h3>Connect With Us</h3>
+            <div class="social-links-grid">
+              <a href="https://www.facebook.com/Oracle.prophecy" target="_blank" class="social-link">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://www.instagram.com/sot_church/" target="_blank" class="social-link">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="https://www.youtube.com/@soundofthetrumpetglobalmin9400" target="_blank" class="social-link">
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a href="https://www.tiktok.com/@sotchurch" target="_blank" class="social-link">
+                <i class="fab fa-tiktok"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h2>Send Us A Message</h2>
+          <form id="contactForm" action="https://formspree.io/f/xnkjdvvo" method="POST">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="_replyto" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" class="form-control">
+            </div>
+            
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" class="form-control" required></textarea>
+            </div>
+            
+            <input type="hidden" name="_subject" value="New Contact Form Submission">
+            <input type="text" name="_gotcha" style="display:none">
+            
+            <button type="submit" class="submit-btn">
+              Send Message <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Prayer Request -->
+      <div class="prayer-request">
+        <h2>Need Prayer?</h2>
+        <p>Our prayer team is dedicated to standing with you in faith. Submit your prayer request and our team will pray for you. All prayer requests are kept confidential.</p>
+        <button class="prayer-btn" id="prayerBtn">Submit Prayer Request <i class="fas fa-pray"></i></button>
+      </div>
+    </section>
+
+    <!-- Prayer Modal -->
+    <div id="prayerModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Submit Your Prayer Request</h2>
+        <p class="modal-description">Share your prayer needs with us, and our prayer team will lift them up to God. All requests are kept confidential.</p>
+        
+        <form id="prayerForm" action="https://formspree.io/f/xyzwbklp" method="POST">
+          <div class="form-group">
+            <label for="prayer-name">Your Name</label>
+            <input type="text" id="prayer-name" name="prayer-name" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="prayer-email">Your Email</label>
+            <input type="email" id="prayer-email" name="_replyto" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="prayer-phone">Phone Number (Optional)</label>
+            <input type="tel" id="prayer-phone" name="phone" class="form-control">
+          </div>
+          
+          <div class="form-group">
+            <label for="prayer-request">Prayer Request</label>
+            <textarea id="prayer-request" name="prayer-request" class="form-control" rows="5" required></textarea>
+          </div>
+          
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="confidential" name="confidential" checked>
+            <label for="confidential">Keep my request confidential</label>
+          </div>
+          
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="updates" name="updates">
+            <label for="updates">I would like to receive updates on my prayer request</label>
+          </div>
+          
+          <input type="hidden" name="_subject" value="New Prayer Request Submission">
+          <input type="text" name="_gotcha" style="display:none">
+          
+          <button type="submit" class="submit-btn">
+            Submit Prayer Request <i class="fas fa-pray"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map Section -->
+    <section class="map-section" id="find-us">
+      <h2>Find Us</h2>
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.879131747303!2d36.66358276267391!3d-1.2432142945830615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1f70648b70ed%3A0xdde0ba2cbbd5f5ac!2ssound%20Of%20The%20Trumpet%20global%20ministry!5e0!3m2!1sen!2ske!4v1746695363654!5m2!1sen!2ske"
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Sound of the Trumpet Global Ministry</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kikuyu, behind Rubis</p>
+        <p><i class="fas fa-phone"></i> 020 353 6189</p>
+        <p><i class="fas fa-envelope"></i> Soundofthetrumpet@gmail.com</p>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="give.html">Give</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Service Times</h3>
+        <p><strong>Sunday Service:</strong> 9:00 AM – 12:45 PM</p>
+        <p><strong>Sunday School:</strong> 10:00 AM – 11:30 AM</p>
+        <p><strong>Office Hours:</strong><br>Tuesdays & Fridays<br>9:00 AM – 5:00 PM</p>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <div class="gold-line"></div>
+      <p>&copy; 2025 Sound of the Trumpet Global Ministry. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar Shrink Effect - Matches about.html exactly
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('shrink');
+      } else {
+        navbar.classList.remove('shrink');
+      }
+    });
+
+    // Prayer Modal
+    const prayerModal = document.getElementById('prayerModal');
+    const prayerBtn = document.getElementById('prayerBtn');
+    const closeModal = document.querySelector('.close-modal');
+
+    prayerBtn.addEventListener('click', function() {
+      prayerModal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeModal.addEventListener('click', function() {
+      prayerModal.style.display = 'none';
+      document.body.style.overflow = '';
+    });
+
+    window.addEventListener('click', function(e) {
+      if (e.target === prayerModal) {
+        prayerModal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && prayerModal.style.display === 'block') {
+        prayerModal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
