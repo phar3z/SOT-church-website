@@ -1,835 +1,908 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device, initial-scale=1.0">
-  <title>Sermons - Sound of the Trumpet Global Ministry</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      margin: 0;
-    }
-
-    /* Updated Navigation Styles */
-    .top-nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      background: transparent;
-      z-index: 2000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 80px;
-      transition: all 0.3s ease;
-      box-shadow: none;
-    }
-
-    .top-nav.scrolled {
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px);
-      height: 60px;
-    }
-
-    .top-nav.scrolled .nav-logo img {
-      height: 50px;
-    }
-
-    .top-nav.scrolled a {
-      padding: 7px 16px;
-    }
-
-    .top-nav ul {
-      list-style-type: none;
-      display: flex;
-      justify-content: center;
-      margin: 0;
-      padding: 0;
-      flex: 1;
-    }
-    
-    .nav-logo {
-      margin-left: 60px;
-    }
-    
-    .nav-logo a:hover {
-      background-color: transparent;
-    }
-    
-    .nav-logo img {
-      height: 80px;
-      width: auto;
-      vertical-align: middle;
-      transition: height 0.3s;
-    }
-
-    .top-nav li {
-      margin: 0 15px;
-    }
-
-    .top-nav a {
-      display: block;
-      color: white;
-      text-align: center;
-      padding: 14px 16px;
-      text-decoration: none;
-      font-weight: bold;
-      text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
-      transition: all 0.3s;
-    }
-
-    .top-nav a:hover {
-      color: #c5a8ff;
-    }
-    
-    /* Active page indicator */
-    .top-nav a.active {
-      color: #FFD700;
-    }
-
-    /* Hero Section with Background */
-    .hero-section {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      min-height: 600px;
-      background: url('sermon.webp') no-repeat center center;
-      background-size: cover;
-      background-attachment: fixed;
-      overflow: hidden;
-      padding-top: 80px; /* Added to account for fixed nav */
-    }
-
-    .hero-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.4);
-      z-index: 1;
-    }
-
-    .hero-header {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 2;
-      color: white;
-      text-align: center;
-      width: 90%;
-      max-width: 1000px;
-      padding: 20px;
-    }
-
-    .hero-header h1 {
-      font-size: clamp(36px, 6vw, 64px);
-      font-weight: bold;
-      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
-      margin-bottom: 20px;
-    }
-
-    .hero-header p {
-      font-size: 20px;
-      line-height: 1.6;
-      text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
-    }
-
-    /* Featured Sermon Section */
-    .featured-sermon {
-      padding: 60px 20px;
-      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('background.png') no-repeat center center fixed;
-      background-size: cover;
-      color: white;
-    }
-
-    .featured-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .featured-video {
-      flex: 1 1 600px;
-      position: relative;
-      padding-bottom: 33.25%;
-      height: 0;
-    }
-
-    .featured-video iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-      border-radius: 10px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
-
-    .featured-content {
-      flex: 1 1 400px;
-    }
-
-    .featured-label {
-      display: inline-block;
-      background-color: #FFD700;
-      color: #4B0082;
-      padding: 8px 16px;
-      border-radius: 30px;
-      font-weight: bold;
-      margin-bottom: 20px;
-    }
-
-    .featured-title {
-      font-size: 32px;
-      margin-bottom: 20px;
-    }
-
-    .featured-description {
-      font-size: 16px;
-      line-height: 1.8;
-      margin-bottom: 30px;
-      opacity: 0.9;
-    }
-
-    .featured-btn {
-      display: inline-block;
-      padding: 12px 25px;
-      background: linear-gradient(45deg, #FFD700, #FFC400);
-      color: #4B0082;
-      text-decoration: none;
-      border-radius: 50px;
-      font-weight: bold;
-      transition: all 0.3s;
-    }
-
-    .featured-btn:hover {
-      background: linear-gradient(45deg, #FFC400, #FFD700);
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
-    }
-
-    /* Sermons Section */
-    .sermons-section {
-      padding: 60px 20px;
-      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('background.png') no-repeat center center fixed;
-      background-size: cover;
-      color: white;
-    }
-
-    .sermons-container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .sermons-header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .sermons-header h2 {
-      font-size: 36px;
-      color: white;
-      margin-bottom: 15px;
-      position: relative;
-      display: inline-block;
-    }
-
-    .sermons-header h2:after {
-      content: '';
-      position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 80px;
-      height: 3px;
-      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
-    }
-
-    .filter-btn {
-      padding: 10px 20px;
-      background-color: rgba(255, 255, 255, 0.1);
-      border: 2px solid #FFD700;
-      color: #FFD700;
-      font-weight: bold;
-      border-radius: 30px;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .filter-btn:hover, .filter-btn.active {
-      background-color: #FFD700;
-      color: #4B0082;
-    }
-
-    .sermon-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 30px;
-    }
-
-    .sermon-card {
-      background-color: white;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .sermon-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-    }
-
-    .sermon-video {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-    }
-
-    .sermon-video iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .sermon-content {
-      padding: 20px;
-    }
-
-    .sermon-title {
-      font-size: 20px;
-      font-weight: bold;
-      margin-bottom: 10px;
-      color: #4B0082;
-    }
-
-    .sermon-meta {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 15px;
-      color: #666;
-      font-size: 14px;
-    }
-
-    .sermon-description {
-      color: #555;
-      margin-bottom: 15px;
-      line-height: 1.6;
-    }
-
-    .sermon-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 15px;
-    }
-
-    .sermon-tag {
-      background-color: #f0e6ff;
-      color: #4B0082;
-      padding: 5px 10px;
-      border-radius: 15px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .load-more {
-      display: block;
-      width: 200px;
-      margin: 40px auto 0;
-      padding: 12px 0;
-      background: linear-gradient(45deg, #4B0082, #6a0dad);
-      color: white;
-      text-align: center;
-      border-radius: 50px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.3s;
-      border: none;
-    }
-
-    .load-more:hover {
-      background: linear-gradient(45deg, #6a0dad, #4B0082);
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(75, 0, 130, 0.3);
-    }
-
-    /* Subscribe Section */
-    .subscribe-section {
-      padding: 60px 20px;
-      background-color: rgba(240, 230, 255, 0.95);
-      text-align: center;
-    }
-
-    .subscribe-container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .subscribe-header h2 {
-      font-size: 36px;
-      color: #4B0082;
-      margin-bottom: 20px;
-    }
-
-    .subscribe-header p {
-      font-size: 18px;
-      color: #555;
-      margin-bottom: 30px;
-      line-height: 1.6;
-    }
-
-    .subscribe-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .subscribe-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 25px;
-      background-color: white;
-      color: #4B0082;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: all 0.3s;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-
-    .subscribe-btn i {
-      font-size: 24px;
-    }
-
-    .subscribe-btn:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-    }
-
-    .youtube-btn {
-      color: #FF0000;
-    }
-
-    .podcast-btn {
-      color: #8D41D6;
-    }
-
-    /* Footer */
-    footer {
-      background-color: #d8d0e8;
-      color: #4B0082;
-      padding: 40px 20px 20px;
-      position: relative;
-      z-index: 10;
-    }
-    
-    .footer-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      max-width: 1200px;
-      margin: 0 auto;
-      gap: 30px;
-    }
-    
-    .footer-column {
-      flex: 1;
-      min-width: 250px;
-    }
-    
-    .footer-column h3 {
-      font-size: 20px;
-      margin-bottom: 15px;
-      color: #4B0082;
-      position: relative;
-      padding-bottom: 10px;
-    }
-    
-    .footer-column h3::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 50px;
-      height: 2px;
-      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
-    }
-    
-    .footer-column p {
-      margin: 8px 0;
-      line-height: 1.6;
-    }
-    
-    .footer-column ul {
-      list-style: none;
-      padding: 0;
-    }
-    
-    .footer-column ul li {
-      margin-bottom: 8px;
-    }
-    
-    .footer-column ul li a {
-      color: #4B0082;
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-    
-    .footer-column ul li a:hover {
-      color: #6a0dad;
-    }
-    
-    .footer-column i {
-      margin-right: 8px;
-      color: #6a0dad;
-      width: 16px;
-      text-align: center;
-    }
-    
-    .footer-social {
-      display: flex;
-      gap: 15px;
-      margin-top: 15px;
-    }
-    
-    .footer-social a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #4B0082;
-      background-color: rgba(75, 0, 130, 0.1);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      transition: all 0.3s;
-    }
-    
-    .footer-social a:hover {
-      color: white;
-      background-color: #4B0082;
-      transform: translateY(-3px);
-    }
-    
-    .copyright {
-      text-align: center;
-      margin-top: 30px;
-      padding-top: 20px;
-    }
-    
-    .copyright p {
-      margin-top: 15px;
-      font-size: 14px;
-      color: #4B0082;
-    }
-
-    .gold-line {
-      height: 4px;
-      background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .top-nav {
-        flex-direction: row;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sermons - Sound of the Trumpet Global Ministry</title>
+    <meta name="description" content="Explore our collection of sermons at Sound of the Trumpet Global Ministry. Watch and listen to impactful teachings that inspire spiritual growth and understanding." />
+    <link rel="canonical" href="https://www.sotglobalministry.com/sermons.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sound of the Trumpet Global Ministry" />
+    <meta property="og:title" content="Sermons - Sound of the Trumpet Global Ministry" />
+    <meta property="og:description" content="Explore our collection of sermons at Sound of the Trumpet Global Ministry. Watch and listen to impactful teachings that inspire spiritual growth and understanding." />
+    <meta property="og:url" content="https://www.sotglobalministry.com/sermons.html" />
+    <meta property="og:image" content="https://www.sotglobalministry.com/sermons.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      * {
+        margin: 0;
         padding: 0;
-        height: auto;
-        overflow: hidden;
+        box-sizing: border-box;
       }
-      
-      .nav-logo {
-        margin-left: 10px;
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        font-family: Arial, sans-serif;
       }
-      
-      .nav-logo img {
+
+      body {
+        margin: 0;
+      }
+
+      /* Updated Navigation Styles */
+      .top-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        z-index: 2000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+        transition: all 0.3s ease;
+        box-shadow: none;
+      }
+
+      .top-nav.scrolled {
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        height: 60px;
+      }
+
+      .top-nav.scrolled .nav-logo img {
         height: 50px;
       }
-      
+
+      .top-nav.scrolled a {
+        padding: 7px 16px;
+      }
+
       .top-nav ul {
+        list-style-type: none;
         display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        justify-content: center;
         margin: 0;
-        padding: 0 10px;
-        justify-content: flex-start;
-        width: calc(100% - 70px);
+        padding: 0;
+        flex: 1;
       }
-      
-      .top-nav ul::-webkit-scrollbar {
-        display: none;
+
+      .nav-logo {
+        margin-left: 60px;
       }
-      
+
+      .nav-logo a:hover {
+        background-color: transparent;
+      }
+
+      .nav-logo img {
+        height: 80px;
+        width: auto;
+        vertical-align: middle;
+        transition: height 0.3s;
+      }
+
       .top-nav li {
-        margin: 0 5px;
-        flex: 0 0 auto;
+        margin: 0 15px;
       }
-      
+
       .top-nav a {
-        padding: 10px 12px;
-        font-size: 14px;
-        white-space: nowrap;
+        display: block;
+        color: white;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        transition: all 0.3s;
+      }
+
+      .top-nav a:hover {
+        color: #c5a8ff;
+      }
+
+      /* Active page indicator */
+      .top-nav a.active {
+        color: #ffd700;
+      }
+
+      /* Hero Section with Background */
+      .hero-section {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        min-height: 600px;
+        background: url("sermon.webp") no-repeat center center;
+        background-size: cover;
+        background-attachment: fixed;
+        overflow: hidden;
+        padding-top: 80px; /* Added to account for fixed nav */
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 1;
+      }
+
+      .hero-header {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        color: white;
+        text-align: center;
+        width: 90%;
+        max-width: 1000px;
+        padding: 20px;
       }
 
       .hero-header h1 {
-        font-size: 36px;
+        font-size: clamp(36px, 6vw, 64px);
+        font-weight: bold;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        margin-bottom: 20px;
       }
 
       .hero-header p {
-        font-size: 16px;
+        font-size: 20px;
+        line-height: 1.6;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
       }
 
-      .sermon-grid {
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      /* Featured Sermon Section */
+      .featured-sermon {
+        padding: 60px 20px;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("background.png") no-repeat center center fixed;
+        background-size: cover;
+        color: white;
       }
 
       .featured-container {
-        flex-direction: column;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        align-items: center;
       }
 
       .featured-video {
-        padding-bottom: 56.25%;
-        flex: 1 1 100%;
+        flex: 1 1 600px;
+        position: relative;
+        padding-bottom: 33.25%;
+        height: 0;
+      }
+
+      .featured-video iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
       }
 
       .featured-content {
-        flex: 1 1 100%;
-        text-align: center;
+        flex: 1 1 400px;
       }
 
-      .footer-container {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
+      .featured-label {
+        display: inline-block;
+        background-color: #ffd700;
+        color: #4b0082;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-weight: bold;
+        margin-bottom: 20px;
       }
-      
-      .footer-column h3::after {
+
+      .featured-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+      }
+
+      .featured-description {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .featured-btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background: linear-gradient(45deg, #ffd700, #ffc400);
+        color: #4b0082;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: bold;
+        transition: all 0.3s;
+      }
+
+      .featured-btn:hover {
+        background: linear-gradient(45deg, #ffc400, #ffd700);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      }
+
+      /* Sermons Section */
+      .sermons-section {
+        padding: 60px 20px;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("background.png") no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+      }
+
+      .sermons-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .sermons-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .sermons-header h2 {
+        font-size: 36px;
+        color: white;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .sermons-header h2:after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
         left: 50%;
         transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728);
       }
-      
-      .footer-social {
-        justify-content: center;
-      }
-    }
 
-    @media (max-width: 480px) {
-      .nav-logo img {
-        height: 40px;
+      .filter-btn {
+        padding: 10px 20px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 2px solid #ffd700;
+        color: #ffd700;
+        font-weight: bold;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
       }
-      
-      .top-nav a {
-        padding: 8px 10px;
-        font-size: 13px;
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background-color: #ffd700;
+        color: #4b0082;
       }
-      
+
       .sermon-grid {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+      }
+
+      .sermon-card {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .sermon-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .sermon-video {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+      }
+
+      .sermon-video iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      .sermon-content {
+        padding: 20px;
+      }
+
+      .sermon-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #4b0082;
+      }
+
+      .sermon-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        color: #666;
+        font-size: 14px;
+      }
+
+      .sermon-description {
+        color: #555;
+        margin-bottom: 15px;
+        line-height: 1.6;
+      }
+
+      .sermon-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 15px;
+      }
+
+      .sermon-tag {
+        background-color: #f0e6ff;
+        color: #4b0082;
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .load-more {
+        display: block;
+        width: 200px;
+        margin: 40px auto 0;
+        padding: 12px 0;
+        background: linear-gradient(45deg, #4b0082, #6a0dad);
+        color: white;
+        text-align: center;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+      }
+
+      .load-more:hover {
+        background: linear-gradient(45deg, #6a0dad, #4b0082);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(75, 0, 130, 0.3);
+      }
+
+      /* Subscribe Section */
+      .subscribe-section {
+        padding: 60px 20px;
+        background-color: rgba(240, 230, 255, 0.95);
+        text-align: center;
+      }
+
+      .subscribe-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .subscribe-header h2 {
+        font-size: 36px;
+        color: #4b0082;
+        margin-bottom: 20px;
+      }
+
+      .subscribe-header p {
+        font-size: 18px;
+        color: #555;
+        margin-bottom: 30px;
+        line-height: 1.6;
       }
 
       .subscribe-buttons {
-        flex-direction: column;
-        align-items: center;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
       }
-    }
-  </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="icon" href="favicon.png" type="image/png">
-</head>
-<body>
 
-  <!-- Hero Section with Navigation -->
-  <section class="hero-section">
-    <div class="hero-overlay"></div>
+      .subscribe-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 15px 25px;
+        background-color: white;
+        color: #4b0082;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
 
-    <!-- Updated Navigation Bar -->
-    <nav class="top-nav" id="navbar">
-      <div class="nav-logo">
-        <a href="index.html"><img src="favicon.png" alt="Small Logo"></a>
-      </div>
-      <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="sermons.html" class="active">Sermons</a></li>
-        <li><a href="give.html">Give</a></li>
-        <li><a href="events.html">Events</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </nav>
+      .subscribe-btn i {
+        font-size: 24px;
+      }
 
-    <!-- Hero Content -->
-    <div class="hero-header">
-      <h1>Our Sermons</h1>
-      <p>Dive into the word of God through our collection of impactful teachings. Watch, listen, and grow in your spiritual journey.</p>
-    </div>
-  </section>
+      .subscribe-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
 
-  <!-- Featured Sermon -->
-  <section class="featured-sermon">
-    <div class="featured-container">
-      <div class="featured-video">
-        <iframe src="https://www.youtube.com/embed/tpW2F_7nWCY?start=50" title="YouTube video player" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>
-      </div>
-      <div class="featured-content">
-        <span class="featured-label">Featured Sermon</span>
-        <h2 class="featured-title">Experiencing the Power of God's Grace</h2>
-        <p class="featured-description">
-          In this powerful message, Bishop Philip explores how God's grace is not just a theological concept but a transformative power that can change every aspect of your life. Discover how to access and live in this grace daily.
-        </p>
-        <a href="https://www.youtube.com/channel/UCp-nNQz8cyfm4BI16prDEQA" target="_blank" class="featured-btn">Watch Full Series</a>
-      </div>
-    </div>
-  </section>
+      .youtube-btn {
+        color: #ff0000;
+      }
 
-  <!-- Recent Sermons -->
-  <section class="sermons-section">
-    <div class="sermons-container">
-      <div class="sermons-header">
-        <h2>Recent Sermons</h2>
-      </div>
-      <div class="sermon-grid">
-        <!-- Sermon 1 -->
-        <div class="sermon-card">
-          <div class="sermon-video">
-            <iframe src="https://www.youtube.com/embed/gbyjqhnB5Y8" title="Thrive Sunday!" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="sermon-content">
-            <h3 class="sermon-title">To Grow and Develop Strongly</h3>
-            <div class="sermon-meta">
-              <span><i class="fas fa-calendar-alt"></i> May 12, 2025</span>
-              <span><i class="fas fa-user"></i> Thrive Ministry</span>
-            </div>
-            <p class="sermon-description">
-              Learn how to maintain your faith even when facing life's greatest challenges.
-            </p>
-            <div class="sermon-tags">
-              <span class="sermon-tag">Faith</span>
-              <span class="sermon-tag">Perseverance</span>
-            </div>
-          </div>
+      .podcast-btn {
+        color: #8d41d6;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #d8d0e8;
+        color: #4b0082;
+        padding: 40px 20px 20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 30px;
+      }
+
+      .footer-column {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .footer-column h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: #4b0082;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-column h3::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 50px;
+        height: 2px;
+        background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728);
+      }
+
+      .footer-column p {
+        margin: 8px 0;
+        line-height: 1.6;
+      }
+
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 8px;
+      }
+
+      .footer-column ul li a {
+        color: #4b0082;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column ul li a:hover {
+        color: #6a0dad;
+      }
+
+      .footer-column i {
+        margin-right: 8px;
+        color: #6a0dad;
+        width: 16px;
+        text-align: center;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .footer-social a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #4b0082;
+        background-color: rgba(75, 0, 130, 0.1);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        transition: all 0.3s;
+      }
+
+      .footer-social a:hover {
+        color: white;
+        background-color: #4b0082;
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+      }
+
+      .copyright p {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #4b0082;
+      }
+
+      .gold-line {
+        height: 4px;
+        background: linear-gradient(
+          to right,
+          #bf953f,
+          #fcf6ba,
+          #b38728,
+          #fbf5b7,
+          #aa771c
+        );
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .top-nav {
+          flex-direction: row;
+          padding: 0;
+          height: auto;
+          overflow: hidden;
+        }
+
+        .nav-logo {
+          margin-left: 10px;
+        }
+
+        .nav-logo img {
+          height: 50px;
+        }
+
+        .top-nav ul {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          margin: 0;
+          padding: 0 10px;
+          justify-content: flex-start;
+          width: calc(100% - 70px);
+        }
+
+        .top-nav ul::-webkit-scrollbar {
+          display: none;
+        }
+
+        .top-nav li {
+          margin: 0 5px;
+          flex: 0 0 auto;
+        }
+
+        .top-nav a {
+          padding: 10px 12px;
+          font-size: 14px;
+          white-space: nowrap;
+        }
+
+        .hero-header h1 {
+          font-size: 36px;
+        }
+
+        .hero-header p {
+          font-size: 16px;
+        }
+
+        .sermon-grid {
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+
+        .featured-container {
+          flex-direction: column;
+        }
+
+        .featured-video {
+          padding-bottom: 56.25%;
+          flex: 1 1 100%;
+        }
+
+        .featured-content {
+          flex: 1 1 100%;
+          text-align: center;
+        }
+
+        .footer-container {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .footer-column h3::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+
+        .footer-social {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .nav-logo img {
+          height: 40px;
+        }
+
+        .top-nav a {
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+
+        .sermon-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .subscribe-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" href="favicon.png" type="image/png" />
+  </head>
+  <body>
+    <!-- Hero Section with Navigation -->
+    <section class="hero-section">
+      <div class="hero-overlay"></div>
+
+      <!-- Updated Navigation Bar -->
+      <nav class="top-nav" id="navbar">
+        <div class="nav-logo">
+          <a href="index.html"><img src="favicon.png" alt="Small Logo" /></a>
         </div>
-        
-        <!-- Sermon 2 -->
-        <div class="sermon-card">
-          <div class="sermon-video">
-            <iframe src="https://www.youtube.com/embed/n92iPM6jvBM" title="Let Go Of The Burden" allowfullscreen></iframe>
-          </div>
-          <div class="sermon-content">
-            <h3 class="sermon-title">Let Go Of The Burden</h3>
-            <div class="sermon-meta">
-              <span><i class="fas fa-calendar-alt"></i> May 5, 2025</span>
-              <span><i class="fas fa-user"></i> Bishop Philip</span>
-            </div>
-            <p class="sermon-description">
-              Surrender your anxieties to God. Break free from guilt and shame. Trust God in the process of healing and letting go. Embrace peace, rest, and restoration through faith.
-            </p>
-            <div class="sermon-tags">
-              <span class="sermon-tag">Prayer</span>
-              <span class="sermon-tag">Spiritual Growth</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  <!-- Subscribe Section -->
-  <section class="subscribe-section">
-    <div class="subscribe-container">
-      <div class="subscribe-header">
-        <h2>Stay Connected</h2>
-        <p>Never miss a sermon! Subscribe to our YouTube channel for the latest teachings.</p>
-      </div>
-      <div class="subscribe-buttons">
-        <a href="https://www.youtube.com/@soundofthetrumpetglobalmin9400" target="_blank" class="subscribe-btn youtube-btn">
-          <i class="fab fa-youtube"></i>
-          Subscribe on YouTube
-        </a>
-      </div>
-    </div>
-  </section>
-        
-  <!-- Footer -->
-  <footer>
-    <div class="footer-container">
-      <div class="footer-column">
-        <h3>Sound of the Trumpet Global Ministry</h3>
-        <p><i class="fas fa-map-marker-alt"></i> Kikuyu, behind Rubis</p>
-        <p><i class="fas fa-phone"></i> 020 353 6189</p>
-        <p><i class="fas fa-envelope"></i> Soundofthetrumpet@gmail.com</p>
-      </div>
-      
-      <div class="footer-column">
-        <h3>Quick Links</h3>
         <ul>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="sermons.html" class="active">Sermons</a></li>
           <li><a href="give.html">Give</a></li>
           <li><a href="events.html">Events</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
+      </nav>
+
+      <!-- Hero Content -->
+      <div class="hero-header">
+        <h1>Our Sermons</h1>
+        <p>
+          Dive into the word of God through our collection of impactful
+          teachings. Watch, listen, and grow in your spiritual journey.
+        </p>
       </div>
-      
-      <div class="footer-column">
-        <h3>Service Times</h3>
-        <p><strong>Sunday Service:</strong> 9:00 AM – 12:45 PM</p>
-        <p><strong>Sunday School:</strong> 10:00 AM – 11:30 AM</p>
-        <p><strong>Office Hours:</strong><br>Tuesdays & Fridays<br>9:00 AM – 5:00 PM</p>
-      </div>
-      
-      <div class="footer-column">
-        <h3>Connect With Us</h3>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/Oracle.prophecy" target="_blank"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/sot_church/" target="_blank"><i class="fab fa-instagram"></i></a>
-          <a href="https://www.youtube.com/@soundofthetrumpetglobalmin9400" target="_blank"><i class="fab fa-youtube"></i></a>
-          <a href="https://www.tiktok.com/@sotchurch" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </section>
+
+    <!-- Featured Sermon -->
+    <section class="featured-sermon">
+      <div class="featured-container">
+        <div class="featured-video">
+          <iframe
+            src="https://www.youtube.com/embed/tpW2F_7nWCY?start=50"
+            title="YouTube video player"
+            allowfullscreen
+            style="width: 100%; height: 100%; border: none"
+          ></iframe>
+        </div>
+        <div class="featured-content">
+          <span class="featured-label">Featured Sermon</span>
+          <h2 class="featured-title">Experiencing the Power of God's Grace</h2>
+          <p class="featured-description">
+            In this powerful message, Bishop Philip explores how God's grace is
+            not just a theological concept but a transformative power that can
+            change every aspect of your life. Discover how to access and live in
+            this grace daily.
+          </p>
+          <a
+            href="https://www.youtube.com/channel/UCp-nNQz8cyfm4BI16prDEQA"
+            target="_blank"
+            class="featured-btn"
+            >Watch Full Series</a
+          >
         </div>
       </div>
-    </div>
-    
-    <div class="copyright">
-      <div class="gold-line"></div>
-      <p>&copy; 2025 Sound of the Trumpet Global Ministry. All Rights Reserved.</p>
-    </div>
-  </footer>
+    </section>
 
-  <script>
-    // Add scroll event listener for navigation overlay
-    window.addEventListener('scroll', function() {
-      const navbar = document.getElementById('navbar');
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    });
-  </script>
-</body>
+    <!-- Recent Sermons -->
+    <section class="sermons-section">
+      <div class="sermons-container">
+        <div class="sermons-header">
+          <h2>Recent Sermons</h2>
+        </div>
+        <div class="sermon-grid">
+          <!-- Sermon 1 -->
+          <div class="sermon-card">
+            <div class="sermon-video">
+              <iframe
+                src="https://www.youtube.com/embed/gbyjqhnB5Y8"
+                title="Thrive Sunday!"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="sermon-content">
+              <h3 class="sermon-title">To Grow and Develop Strongly</h3>
+              <div class="sermon-meta">
+                <span><i class="fas fa-calendar-alt"></i> May 12, 2025</span>
+                <span><i class="fas fa-user"></i> Thrive Ministry</span>
+              </div>
+              <p class="sermon-description">
+                Learn how to maintain your faith even when facing life's
+                greatest challenges.
+              </p>
+              <div class="sermon-tags">
+                <span class="sermon-tag">Faith</span>
+                <span class="sermon-tag">Perseverance</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sermon 2 -->
+          <div class="sermon-card">
+            <div class="sermon-video">
+              <iframe
+                src="https://www.youtube.com/embed/n92iPM6jvBM"
+                title="Let Go Of The Burden"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="sermon-content">
+              <h3 class="sermon-title">Let Go Of The Burden</h3>
+              <div class="sermon-meta">
+                <span><i class="fas fa-calendar-alt"></i> May 5, 2025</span>
+                <span><i class="fas fa-user"></i> Bishop Philip</span>
+              </div>
+              <p class="sermon-description">
+                Surrender your anxieties to God. Break free from guilt and
+                shame. Trust God in the process of healing and letting go.
+                Embrace peace, rest, and restoration through faith.
+              </p>
+              <div class="sermon-tags">
+                <span class="sermon-tag">Prayer</span>
+                <span class="sermon-tag">Spiritual Growth</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section class="subscribe-section">
+      <div class="subscribe-container">
+        <div class="subscribe-header">
+          <h2>Stay Connected</h2>
+          <p>
+            Never miss a sermon! Subscribe to our YouTube channel for the latest
+            teachings.
+          </p>
+        </div>
+        <div class="subscribe-buttons">
+          <a
+            href="https://www.youtube.com/@soundofthetrumpetglobalmin9400"
+            target="_blank"
+            class="subscribe-btn youtube-btn"
+          >
+            <i class="fab fa-youtube"></i>
+            Subscribe on YouTube
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>Sound of the Trumpet Global Ministry</h3>
+          <p><i class="fas fa-map-marker-alt"></i> Kikuyu, behind Rubis</p>
+          <p><i class="fas fa-phone"></i> 020 353 6189</p>
+          <p><i class="fas fa-envelope"></i> Soundofthetrumpet@gmail.com</p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="sermons.html">Sermons</a></li>
+            <li><a href="give.html">Give</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Service Times</h3>
+          <p><strong>Sunday Service:</strong> 9:00 AM – 12:45 PM</p>
+          <p><strong>Sunday School:</strong> 10:00 AM – 11:30 AM</p>
+          <p>
+            <strong>Office Hours:</strong><br />Tuesdays & Fridays<br />9:00 AM
+            – 5:00 PM
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Connect With Us</h3>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/Oracle.prophecy" target="_blank"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="https://www.instagram.com/sot_church/" target="_blank"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              href="https://www.youtube.com/@soundofthetrumpetglobalmin9400"
+              target="_blank"
+              ><i class="fab fa-youtube"></i
+            ></a>
+            <a href="https://www.tiktok.com/@sotchurch" target="_blank"
+              ><i class="fab fa-tiktok"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <div class="gold-line"></div>
+        <p>
+          &copy; 2025 Sound of the Trumpet Global Ministry. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Add scroll event listener for navigation overlay
+      window.addEventListener("scroll", function () {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+    </script>
+  </body>
 </html>
