@@ -851,23 +851,14 @@
     
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="shared.css">
+  <script src="shared.js"></script>
   <link rel="icon" href="favicon.png" type="image/png">
 </head>
 <body>
 
   <!-- Navigation matching index.html -->
-  <nav class="top-nav" id="navbar">
-    <div class="nav-logo">
-      <a href="index.html"><img src="favicon.png" alt="Small Logo"></a>
-    </div>
-    <ul>
-      <li><a href="about.html">About Us</a></li>
-      <li><a href="sermons.html">Sermons</a></li>
-      <li><a href="give.html">Give</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
-    </ul>
-  </nav>
+  <site-nav></site-nav>
 
   <!-- Hero Section -->
   <section class="hero-section">
@@ -1256,60 +1247,9 @@
   </section>
 
   <!-- Footer -->
-  <footer>
-    <div class="footer-container">
-      <div class="footer-column">
-        <h3>Sound of the Trumpet Global Ministry</h3>
-        <p><i class="fas fa-map-marker-alt"></i> Kikuyu, behind Rubis</p>
-        <p><i class="fas fa-phone"></i> 020 353 6189</p>
-        <p><i class="fas fa-envelope"></i> Soundofthetrumpet@gmail.com</p>
-      </div>
-      
-      <div class="footer-column">
-        <h3>Quick Links</h3>
-        <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="sermons.html">Sermons</a></li>
-          <li><a href="give.html">Give</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-column">
-        <h3>Service Times</h3>
-        <p><strong>Sunday Service:</strong> 9:00 AM – 12:45 PM</p>
-        <p><strong>Sunday School:</strong> 10:00 AM – 11:30 AM</p>
-        <p><strong>Office Hours:</strong><br>Tuesdays & Fridays<br>9:00 AM – 5:00 PM</p>
-      </div>
-      
-      <div class="footer-column">
-        <h3>Connect With Us</h3>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/Oracle.prophecy" target="_blank"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/sot_church/" target="_blank"><i class="fab fa-instagram"></i></a>
-          <a href="https://www.youtube.com/@soundofthetrumpetglobalmin9400" target="_blank"><i class="fab fa-youtube"></i></a>
-          <a href="https://www.tiktok.com/@sotchurch" target="_blank"><i class="fab fa-tiktok"></i></a>
-        </div>
-      </div>
-    </div>
-    
-    <div class="copyright">
-      <div class="gold-line"></div>
-      <p>&copy; 2025 Sound of the Trumpet Global Ministry. All Rights Reserved.</p>
-    </div>
-  </footer>
+  <site-footer></site-footer>
   
   <script>
-  // Navbar shrink functionality
-  window.addEventListener('scroll', function() {
-    const navbar = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-      navbar.classList.add('shrink');
-    } else {
-      navbar.classList.remove('shrink');
-    }
-  });
   </script>
 </body>
 </html>
