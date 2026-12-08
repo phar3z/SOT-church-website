@@ -797,86 +797,7 @@
       <h2>Join Our Upcoming Events</h2>
 
       <!-- Events Grid -->
-      <div class="events-grid">
-        <!-- 15th Anniversary Conference -->
-        <div class="event-card">
-          <img
-            loading="lazy"
-            src="incense.png"
-            alt="Night Of Incense"
-            class="event-image"
-          />
-          <span class="event-tag">Worship Experience</span>
-          <div class="event-content">
-            <h3 class="event-title">Night of Incense</h3>
-            <div class="event-details">
-              <p><i class="far fa-calendar-alt"></i> October 17th, 2025</p>
-              <p><i class="far fa-clock"></i> 9:00 PM - 5:00 AM</p>
-              <p>
-                <i class="fas fa-map-marker-alt"></i> SOT Church Auditorium,
-                Kikuyu
-              </p>
-            </div>
-            <p class="event-description">
-              Incense: A Night of Worship Rising Like Fragrance Before the
-              Throne. An evening set apart for Jesus — where songs, prayers, and
-              hearts are lifted in one voice. Together, we pour out our worship
-              as incense before the Lord.
-            </p>
-            <div class="event-actions">
-              <button
-                class="view-details-btn"
-                onclick="openModal('incense.png')"
-              >
-                See Poster
-              </button>
-              <button
-                class="reminder-btn"
-                onclick="showToast('Reminder set for the Night Of Incense!')"
-              >
-                <i class="far fa-bell"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Spiritual Maturity Class -->
-        <div class="event-card">
-          <img
-            loading="lazy"
-            src="maturityclass.png"
-            alt="Spiritual Maturity Class"
-            class="event-image"
-          />
-          <span class="event-tag">Class</span>
-          <div class="event-content">
-            <h3 class="event-title">Spiritual Maturity Class</h3>
-            <div class="event-details">
-              <p><i class="far fa-calendar-alt"></i> Every Saturday</p>
-              <p><i class="far fa-clock"></i> 2:00 PM - 4:00 PM</p>
-              <p><i class="fas fa-map-marker-alt"></i> SOT Learning Center</p>
-            </div>
-            <p class="event-description">
-              Enroll in our comprehensive spiritual growth classes designed to
-              help you mature in your faith journey. Learn about prayer, Bible
-              study, spiritual gifts, and Christian living.
-            </p>
-            <div class="event-actions">
-              <button
-                class="view-details-btn"
-                onclick="showToast('Contact the church office for enrollment details!')"
-              >
-                Enroll Now
-              </button>
-              <button
-                class="reminder-btn"
-                onclick="showToast('Reminder set for Spiritual Maturity Class!')"
-              >
-                <i class="far fa-bell"></i>
-              </button>
-            </div>
-          </div>
-        </div>
+      <div class="events-grid" id="events-grid">
       </div>
     </div>
 
@@ -984,5 +905,7 @@
         }
       });
     </script>
-  </body>
+  <script src="site-data.js"></script>
+ <script src="content.js"></script>
+</body>
 </html>
