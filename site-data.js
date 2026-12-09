@@ -16,15 +16,23 @@ var EVENTS = [
       poster: true                     // true = shows a "See Poster" button
     },
     {
-      title: "Spiritual Maturity Class",
-      tag: "Class",
-      dateText: "Every Saturday",       // for events with no single date (always shown)
-      time: "2:00 PM - 4:00 PM",
-      place: "SOT Learning Center",
-      description: "Enroll in our comprehensive spiritual growth classes designed to help you mature in your faith journey. Learn about prayer, Bible study, spiritual gifts, and Christian living.",
-      image: "maturityclass.png",
-      buttonText: "Enroll Now",
-      buttonMessage: "Contact the church office for enrollment details!"
+        title: "Communion Service",
+        tag: "Service",
+        date: "2025-05-05", 
+        summary: "A Table Prepared: Communion After the Fast",   // short line shown on the homepage
+        image: "communion.png",
+        poster: true
+      },
+      {
+      title: "Church venue relocation",
+      tag: "Venue",
+      date: "2026-11-29", 
+      endDate: "2026-12-30",     // for events with no single date (always shown)
+      time: "Sundays, 9:30 AM",
+      place: "Kilimo Grand Resort",
+      description: "Join us at our current new location, Kilimo grand resort, along Thogoto-Gikambura road.",
+      image: "relocation.jpg",
+      poster: true
     }
   ];
   

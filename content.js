@@ -1,5 +1,7 @@
 // Builds the event cards and sermon cards from site-data.js
 (function () {
+    var HOME_EVENT_LIMIT = 3;   // how many events the homepage shows
+  
     function esc(text) {
       return String(text == null ? '' : text)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -19,25 +21,50 @@
       return '<iframe src="https://www.youtube.com/embed/' + esc(s.youtubeId) + '" title="' + esc(s.title) + '" loading="lazy" allow="' + allow + '" allowfullscreen></iframe>';
     }
   
-    // ---------- Events page ----------
-    var eventsGrid = document.getElementById('events-grid');
-    if (eventsGrid && typeof EVENTS !== 'undefined') {
+    // Upcoming events: dated events that have not passed, plus events with no date.
+    function getUpcoming() {
+      if (typeof EVENTS === 'undefined') return [];
       var now = new Date();
-      var upcoming = EVENTS.filter(function (e) {
-        return !e.date || parseDate(e.date) >= now;
+      var list = EVENTS.filter(function (e) {
+        return !e.date || parseDate(e.endDate || e.date) >= now;
       });
-      upcoming.sort(function (a, b) {
+      list.sort(function (a, b) {
         if (a.date && b.date) return parseDate(a.date) - parseDate(b.date);
         if (a.date) return -1;
         if (b.date) return 1;
         return 0;
       });
+      return list;
+    }
+  
+    function whenText(e) {
+        if (e.dateText) return e.dateText;
+        if (!e.date) return '';
+        var start = parseDate(e.date);
+        var full = { day: 'numeric', month: 'long', year: 'numeric' };
+        if (!e.endDate || e.endDate === e.date) return start.toLocaleDateString('en-GB', full);
+        var end = parseDate(e.endDate);
+        if (start.getFullYear() !== end.getFullYear()) {
+          return start.toLocaleDateString('en-GB', full) + ' \u2013 ' + end.toLocaleDateString('en-GB', full);
+        }
+        if (start.getMonth() !== end.getMonth()) {
+          return start.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) + ' \u2013 ' + end.toLocaleDateString('en-GB', full);
+        }
+        return start.getDate() + ' \u2013 ' + end.toLocaleDateString('en-GB', full);
+      }
+  
+    var noEvents = '<p style="text-align:center;width:100%;">No upcoming events right now. Please check back soon.</p>';
+  
+    // ---------- Events page ----------
+    var eventsGrid = document.getElementById('events-grid');
+    if (eventsGrid) {
+      var upcoming = getUpcoming();
   
       if (upcoming.length === 0) {
-        eventsGrid.innerHTML = '<p style="text-align:center;width:100%;">No upcoming events right now. Please check back soon.</p>';
+        eventsGrid.innerHTML = noEvents;
       } else {
         eventsGrid.innerHTML = upcoming.map(function (e) {
-          var when = e.dateText || parseDate(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+          var when = whenText(e);
           var button = '';
           if (e.poster) {
             button = '<button class="view-details-btn" data-poster="' + esc(e.image) + '">See Poster</button>';
@@ -51,11 +78,11 @@
               '<div class="event-content">' +
                 '<h3 class="event-title">' + esc(e.title) + '</h3>' +
                 '<div class="event-details">' +
-                  '<p><i class="far fa-calendar-alt"></i> ' + esc(when) + '</p>' +
-                  '<p><i class="far fa-clock"></i> ' + esc(e.time) + '</p>' +
-                  '<p><i class="fas fa-map-marker-alt"></i> ' + esc(e.place) + '</p>' +
+                  (when ? '<p><i class="far fa-calendar-alt"></i> ' + esc(when) + '</p>' : '') +
+                  (e.time ? '<p><i class="far fa-clock"></i> ' + esc(e.time) + '</p>' : '') +
+                  (e.place ? '<p><i class="fas fa-map-marker-alt"></i> ' + esc(e.place) + '</p>' : '') +
                 '</div>' +
-                '<p class="event-description">' + esc(e.description) + '</p>' +
+                (e.description ? '<p class="event-description">' + esc(e.description) + '</p>' : '') +
                 '<div class="event-actions">' + button +
                   '<button class="reminder-btn" data-toast="Reminder set for ' + esc(e.title) + '!"><i class="far fa-bell"></i></button>' +
                 '</div>' +
@@ -68,6 +95,39 @@
           if (!b) return;
           if (b.dataset.poster) openModal(b.dataset.poster);
           else if (b.dataset.toast) showToast(b.dataset.toast);
+        });
+      }
+    }
+  
+    // ---------- Homepage events ----------
+    var homeEvents = document.getElementById('home-events');
+    if (homeEvents) {
+      var next = getUpcoming().slice(0, HOME_EVENT_LIMIT);
+  
+      if (next.length === 0) {
+        homeEvents.innerHTML = noEvents;
+      } else {
+        homeEvents.innerHTML = next.map(function (e) {
+          var line = e.summary || [whenText(e), e.time].filter(Boolean).join(' \u00B7 ');
+          var action = e.poster ? 'data-poster="' + esc(e.image) + '"' : 'data-link="events.html"';
+          return '' +
+            '<div class="event-card">' +
+              '<img loading="lazy" decoding="async" src="' + esc(e.image) + '" alt="' + esc(e.title) + '" class="event-image">' +
+              '<div class="event-content">' +
+                '<div>' +
+                  '<h3 class="event-title">' + esc(e.title) + '</h3>' +
+                  '<p class="event-details">' + esc(line) + '</p>' +
+                '</div>' +
+                '<button class="see-event-btn" ' + action + '>View Details</button>' +
+              '</div>' +
+            '</div>';
+        }).join('');
+  
+        homeEvents.addEventListener('click', function (ev) {
+          var b = ev.target.closest('button');
+          if (!b) return;
+          if (b.dataset.poster) openModal(b.dataset.poster);
+          else if (b.dataset.link) window.location.href = b.dataset.link;
         });
       }
     }
