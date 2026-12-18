@@ -905,9 +905,10 @@
             <h2>Send Us A Message</h2>
             <form
               id="contactForm"
-              action="https://formspree.io/f/xnkjdvvo"
+              action="send-message.php"
               method="POST"
             >
+            <input type="hidden" name="type" value="contact" />
               <div class="form-group">
                 <label for="name">Your Name</label>
                 <input
@@ -1001,9 +1002,10 @@
 
           <form
             id="prayerForm"
-            action="https://formspree.io/f/xyzwbklp"
+            action="send-message.php"
             method="POST"
           >
+           <input type="hidden" name="type" value="prayer" />
             <div class="form-group">
               <label for="prayer-name">Your Name</label>
               <input
@@ -1139,5 +1141,6 @@
         }
       });
     </script>
+  <script src="contact-form.js"></script>
   </body>
 </html>
