@@ -593,6 +593,7 @@
     />
     <link rel="icon" href="favicon.png" type="image/png" />
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet"href="give.css">
     <script src="shared.js"></script>
   </head>
   <body>
@@ -623,28 +624,105 @@
       <!-- Giving Options -->
       <div class="giving-options">
         <!-- M-Pesa Option -->
-        <div class="giving-option">
+         <div class="giving-option giving-mpesa">
           <div class="option-header">
             <i class="fas fa-mobile-alt"></i>
-            <h3>M-Pesa</h3>
+            <h3>Give with M-Pesa</h3>
           </div>
           <div class="option-content">
-            <div class="mpesa-poster">
-              <div class="mpesa-logo">
-                <i class="fas fa-money-bill-wave"></i> M-PESA
-              </div>
-              <h4>Support Our Ministry</h4>
-              <p>Send your contributions through</p>
-              <div class="till-number">TILL NUMBER: 297490</div>
-              <p>Sound of the Trumpet Global Ministry</p>
-            </div>
             <p>
-              You can send your tithes, offerings, and other contributions
-              directly through M-Pesa using our Till Number.
+              Choose what you are giving for, then pay using Lipa na M-Pesa.
+              Tap <strong> Copy</strong> to copy a number.
             </p>
-          </div>
-        </div>
 
+            <div class="stk-box" id="stkBox" hidden>
+              <h4>Give now &ndash; get a prompt on your phone</h4>
+              <p>
+                For tithes and offerings. Enter your details and M-Pesa will ask for your PIN on oyur phone.
+              </p>
+              <form id="stkForm" action="give-api.php" method="POST">
+                <input type="hidden" name="action" value="push" />
+                <div class="stk-fields">
+                  <label>
+                    Giving for
+                    <select name="purpose">
+                      <option>Tithe</option>
+                      <option>Offering</option>
+                      <option>Thanksgiving</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label>
+                    Amount (KES)
+                    <input type="number" name="amount" min="1" step="1" inputmode="numeric" required />
+                  </label>
+                  <label>
+                    M-Pesa phone number
+                    <input type="tel" name="phone" placeholder="07XX XXX XXX" inputmode="tel" autocomplete="tel" required />
+                  </label>
+                </div>
+                <input type="text" name="_gotcha" style="display: none" tabindex="-1" autocomplete="off" />
+                <button type="submit" class="stk-btn">Send M-Pesa Prompt</button>
+                <p class="stk-status" id="stkStatus" role="status"></p>
+              </form>
+              <p class="stk-note">Prefer to pay yourself? Use the numbers below.</p>
+            </div>
+            
+            <div class="give-panels">
+              <div class="give-panel">
+                <h4>Tithes &amp;Offerings</h4>
+                <p class="give-label">Buy Goods &ndash;Till Number</p>
+                <div class="give-value"data-copy="297490">297490</div>
+                <p class="give-or">or use Paybill</p>
+                <p class="give-label">Business Number</p>
+                <div class="give-value"copy-data="480587">480587</div>
+                <p class="give-label">Account Number</p>
+                <div class="give-value"data-copy="81081Z">81081Z</div>
+                <p class="give-note">Paybill: Ollin Sacco</p>
+              </div>
+
+              <div class="give-panel">
+                <h4>Missions</h4>
+                <p class="give-label">Paybill &ndash; Business Number</p>
+                <div class="give-value" data-copy="522533">522533</div>
+                <p class="give-label">Account Number</p>
+                <div class="give-value" data-copy="8494444">8494444</div>
+                <p class="give-note">Paybill: KCB Bank</p>
+              </div>
+
+              <div class="give-panel">
+                <h4>Church Construction</h4>
+                <p class="give-label">Paybill &ndash; Business Number</p>
+                <div class="give-value" data-copy="480587">480587</div>
+                <p class="give-label">Account Nummber</p>
+                <div class="give-value" data-copy="81081Z">81081Z</div>
+                <p class="give-note">Paybill: Ollin Sacco</p>
+              </div>
+            </div>
+
+            <div class="give-steps">
+              <div>
+                <h5>To pay with a Till Number</h5>
+                <ol>
+                  <li>Open <strong>M-Pesa</strong> and choose <strong>Lipa na M-Pesa</strong></li>
+                  <li>Choose <strong>Buy Goods and Services</strong></li>
+                  <li>Enter the <strong>Till Number</strong>, then the amount</li>
+                  <li>Enter your M-Pesa PIN and send</li>
+                </ol>
+              </div>
+              <div>
+                <h5>To pay with a Paybill</h5>
+                <ol>
+                  <li>Open <strong>M-pesa</strong> and choose <strong>Lipa na M-Pesa</strong></li>
+                  <li>Choose <strong>Pay Bill</strong></li>
+                  <li>Enter the <strong>Business Number</strong>, then the <strong>Account Number</strong></li>
+                  <li>Enter the amount, your M-Pesa PIN, and send.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+         </div>
+        
         <!-- Cash Option -->
         <div class="giving-option">
           <div class="option-header">
@@ -719,5 +797,6 @@
         }
       });
     </script>
-  </body>
+<script src="give.js"></script>  
+</body>
 </html>
